@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业运营与发展｜实训总览</title>
+<style>
+:root{--bg:#12172d;--panel:#202944;--panel2:#283451;--line:#4d5b80;--text:#fff7dd;--muted:#aeb9d0;--mint:#73e1bc;--gold:#ffcc74;--shadow:#090d1e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 70% 0,#334069 0,#12172d 48%,#0c1024 100%);color:var(--text);font:16px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh}
+main{width:min(1180px,94%);margin:auto;padding:24px 0 36px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:10px 0 24px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border:2px solid var(--mint);border-radius:6px;background:#24616a;display:grid;place-items:center;box-shadow:3px 3px 0 var(--shadow)}
+.logo:before{content:"";width:23px;height:18px;background:#fff4d1;border-radius:2px;box-shadow:0 -8px 0 -3px #ffcf72,8px -8px 0 -3px #ffcf72,16px -8px 0 -3px #ffcf72}
+.eyebrow{color:var(--muted);font-size:13px;letter-spacing:.06em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em}
+header p{color:var(--muted);font-size:14px;text-align:right}
+.hero{border:2px solid var(--line);background:linear-gradient(135deg,#283451dd,#19223be8);border-radius:10px;padding:26px 30px;box-shadow:6px 6px 0 var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}
+.hero h2{font-size:clamp(21px,2.2vw,29px);color:var(--gold);margin-bottom:6px}
+.hero p{color:#d0d9e7;max-width:700px}
+.count{flex:none;border:2px solid var(--mint);border-radius:6px;padding:13px 18px;text-align:center;background:#183943}
+.count b{display:block;font-size:28px;color:var(--mint);line-height:1}
+.count small{color:#d6f4e4}
+h2.section{font-size:20px;color:var(--gold);margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;min-height:210px;border:2px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:4px 4px 0 var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card.open{border-color:#61d9b3;background:linear-gradient(145deg,#263c4c,#1d2b46)}
+.card.open:hover{transform:translateY(-3px);box-shadow:6px 8px 0 var(--shadow);border-color:var(--gold)}
+.card.locked{opacity:.84}
+.cover{height:114px;background:#283451 center/cover no-repeat;position:relative}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17243ddd,transparent 70%)}
+.card.open .cover{background-image:url('从收银台到社区门口-像素版封面.png');background-position:center 44%}
+.number{position:absolute;left:14px;top:12px;z-index:1;background:var(--gold);color:#1e2440;border:2px solid #fff1bf;border-radius:4px;padding:4px 10px;font-weight:bold;font-size:13px;box-shadow:2px 2px 0 #13172b}
+.status{position:absolute;right:14px;top:12px;z-index:1;border:1px solid var(--mint);color:var(--mint);border-radius:4px;background:#173d42;padding:4px 9px;font-size:12px}
+.locked .status{border-color:#77839c;color:#c3cbe0;background:#29334d}
+.body{padding:16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.body h3{font-size:19px;color:#fff5da}
+.body p{font-size:14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:5px}
+.meta span{font-size:12px;color:#bfe9d7;background:#173f44;border:1px solid #2e7e70;border-radius:4px;padding:3px 8px}
+.locked .meta span{color:#b7bfd0;background:#2c354d;border-color:#56617d}
+.action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.open .action a{display:inline-block;color:#15213b;background:var(--mint);border:2px solid #a6f4d6;border-radius:4px;padding:8px 14px;font-weight:bold;text-decoration:none;box-shadow:2px 3px 0 var(--shadow)}
+.open .action a:hover{background:var(--gold);border-color:#fff0bb}
+.action small{color:#b8c4d7}
+footer{text-align:center;color:#7785a3;font-size:13px;margin-top:26px}
+@media(max-width:700px){
+main{width:min(94%,520px);padding-top:14px}
+header{align-items:center;padding-bottom:17px}
+.logo{width:38px;height:38px}
+h1{font-size:23px}
+header p{font-size:12px}
+.hero{padding:17px;display:block}
+.hero h2{font-size:21px}
+.count{display:inline-block;margin-top:15px;padding:9px 13px}
+.count b{font-size:22px;display:inline;margin-right:5px}
+.grid{grid-template-columns:1fr;gap:13px}
+.card{min-height:0}
+.cover{height:112px}
+.body{padding:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="logo" aria-hidden="true"></div><div><div class="eyebrow">企业运营与发展 · 交互式实训</div><h1>实训总览</h1></div></div>
+<p>从案例理解到方案决策<br>逐项完成经营挑战</p>
+</header>
+<section class="hero">
+<div><h2>欢迎进入社区经营实训场</h2><p>选择一项实训，跟随门店人物完成任务。每项实训都会记录你的决策，并在结果页反馈经营后果。</p></div>
+<div class="count"><b>02 / 10</b><small>已开放 2 项</small></div>
+</section>
+<h2 class="section">实训列表</h2>
+<section class="grid" aria-label="实训列表">
+<article class="card open">
+<div class="cover"><span class="number">01</span><span class="status">已开放</span></div>
+<div class="body"><h3>从收银台到社区门口</h3><p>承接居民委托，设计一套招牌组合，完成 4P 营销组合并进行两轮试销。</p><div class="meta"><span>目标市场</span><span>产品</span><span>价格</span><span>渠道</span><span>促销</span></div><div class="action"><small>像素经营版 · 约 8 分钟</small><a href="./labs/3.1-store-lab.html">开始实训 →</a></div></div>
+</article>
+<article class="card open tea">
+<div class="cover"><span class="number">02</span><span class="status">已开放</span></div>
+<div class="body"><h3>从一片茶叶到一杯茶饮</h3><p>进入云茗产业链场景，完成原料、渠道、业态与创业经营决策。</p><div class="meta"><span>产业链</span><span>渠道</span><span>经营模式</span><span>创业决策</span></div><div class="action"><small>产业链经营版 · 约 10 分钟</small><a href="./labs/2.1-tea-lab.html">开始实训 →</a></div></div>
+</article><article class="card locked"><div class="cover"><span class="number">03</span><span class="status">待接入</span></div><div class="body"><h3>实训三　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article><article class="card locked"><div class="cover"><span class="number">04</span><span class="status">待接入</span></div><div class="body"><h3>实训四　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article><article class="card locked"><div class="cover"><span class="number">05</span><span class="status">待接入</span></div><div class="body"><h3>实训五　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article><article class="card locked"><div class="cover"><span class="number">06</span><span class="status">待接入</span></div><div class="body"><h3>实训六　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article><article class="card locked"><div class="cover"><span class="number">07</span><span class="status">待接入</span></div><div class="body"><h3>实训七　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article><article class="card locked"><div class="cover"><span class="number">08</span><span class="status">待接入</span></div><div class="body"><h3>实训八　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article><article class="card locked"><div class="cover"><span class="number">09</span><span class="status">待接入</span></div><div class="body"><h3>实训九　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article><article class="card locked"><div class="cover"><span class="number">10</span><span class="status">待接入</span></div><div class="body"><h3>实训十　待配置</h3><p>下一项企业运营案例实训。</p><div class="meta"><span>案例任务</span><span>经营决策</span></div></div></article></section>
+<footer>《企业运营与发展》 · 交互式 H5 实训</footer>
+</main>
+</body>
+</html>
+
+
