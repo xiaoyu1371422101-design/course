@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青禾护肤小店 · 客户关系管理实训</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c4039;--muted:#5c716c;--green:#126652;--line:#dfe7df;--mint:#e7f3e9;--gold:#965121;--red:#a83d28}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+button,select,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none;padding:0;border-radius:10px;transition:background .15s,box-shadow .15s}
+button:hover{background:#edf4ec}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e29455;outline-offset:2px}
+button:disabled{opacity:.54;cursor:default}
+h1,h2,h3,p{margin:0}
+h2{font-size:18px}h3{font-size:16px}
+small,.sub{font-size:13px;color:var(--muted)}
+header{background:#fffef9;border-bottom:1px solid var(--line)}
+.wrap{max-width:1320px;width:94%;margin:auto}
+.flex,.row,nav,.person,.logo{display:flex;align-items:center;gap:10px}
+.row,nav{justify-content:space-between}
+nav{height:74px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:1px}
+.logo span{font-size:15px;color:var(--muted);border-left:1px solid #d5dfd8;padding-left:18px;margin-left:7px;font-weight:500}
+.mark{width:37px;height:37px;background:#145846;position:relative;border-radius:50%}
+.mark:before,.mark:after{content:"";position:absolute;width:12px;height:19px;background:#f7e5ab;border-radius:100% 0;top:7px;left:18px;transform:rotate(-6deg)}
+.mark:after{transform:scaleX(-1) rotate(-5deg);left:7px;top:13px;background:#bae0b0}
+.soft,.outline,.main{padding:9px 15px;font-weight:600;font-size:14px}
+.soft{color:var(--green)}
+.outline{border:1px solid #bdcec4;background:white}
+.main{background:var(--green);color:white}
+.main:hover{background:#0a503e}
+.hero{position:relative;background:#e4eedc;isolation:isolate;overflow:hidden;border-radius:20px;margin:22px 0;box-shadow:inset 0 0 0 1px #2b52310c}
+.hero canvas{position:absolute;height:100%;right:0;top:0;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e4eedc 26%,#e4eedc00 57%);z-index:-1}
+.intro{padding:24px 32px;width:54%}
+.day{font-size:14px;color:#316249;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(25px,2.3vw,34px);line-height:1.35;margin:6px 0;letter-spacing:1px;font-family:"STKaiti","KaiTi","Microsoft YaHei",serif}
+.intro p{font-size:14px;max-width:460px}
+.track{display:flex;gap:6px;margin-top:17px}
+.track i{width:34px;height:5px;border-radius:4px;background:#c5d7bf}
+.track .lit{background:#308462}
+.grid{display:grid;grid-template-columns:24fr 48fr 26fr;gap:18px;align-items:start;margin-bottom:28px}
+.panel,dialog{background:#fffefb;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 10px #163b2d04}
+.panel{padding:20px}
+.head{margin-bottom:14px}
+.clients{padding:18px 12px 12px}
+.clients .head{padding:0 7px}
+.person{padding:14px 10px;width:100%;text-align:left;border:1px solid transparent;border-radius:12px;gap:12px}
+.person.active{background:#e9f4e9;border-color:#a4c8af}
+.person b{font-size:16px}
+.face{border-radius:50%;width:46px;height:46px;flex-shrink:0}
+.big{width:58px;height:58px}
+.grow{flex:1;min-width:0}
+.tag{display:inline-block;border-radius:6px;color:var(--green);background:#e5f1e8;font-size:12px;padding:2px 7px;white-space:nowrap;font-weight:600}
+.hot{background:#ffebe3;color:var(--red)}
+.wait{background:#f4f1e8;color:#786644}
+.person small{display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quote{padding:15px 17px;background:#f4f6f0;border-radius:4px 14px 14px 14px;margin:16px 0 12px;line-height:1.8}
+.note{background:#ffefe3;color:#893e21;padding:12px 14px;border-radius:10px;margin:12px 0;font-size:14px}
+.action{border:1px solid #d6e1d9;width:100%;text-align:left;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-top:10px}
+.action:hover{border-color:#6ca68e}
+.action b{display:block;color:#155e49;font-size:15px}
+.action small{display:block;font-size:14px;margin-top:2px}
+.action i{font-style:normal;font-size:22px;color:var(--green)}
+.section{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{flex:1;min-width:100px;background:#f3f6ef;border-radius:12px;padding:12px}
+.stat strong{font-size:24px;display:block;line-height:1.4}
+.stat small{display:block}
+.pips{display:flex;gap:4px;margin-top:6px}
+.pips i{height:6px;border-radius:4px;background:#d6e3da;flex:1}
+.pips .on{background:#269071}
+.stat:last-child .on{background:#d29252}
+.todo{display:block;width:100%;text-align:left;font-size:14px;line-height:1.55;padding:8px 4px}
+.todo:before{content:"";display:inline-block;width:7px;height:7px;background:#d1904e;border-radius:50%;margin-right:8px;vertical-align:2px}
+.full{width:100%;margin-top:12px;padding:12px}
+select,textarea{width:100%;border:1px solid #cddbd1;border-radius:8px;background:white;padding:9px;font-size:14px}
+label{display:block;margin:12px 0 5px;font-size:14px;font-weight:bold}
+textarea{resize:vertical}
+dialog{margin:auto;width:min(500px,93%);max-height:90dvh;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#102e29a1;backdrop-filter:blur(3px)}
+dialog p{margin:12px 0}
+.close{font-size:24px;width:36px;line-height:34px;flex-shrink:0}
+.log{font-size:14px;padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.log:last-child{border-bottom:none}
+.log b{display:block;margin-bottom:4px}
+#report{max-width:910px;margin:24px auto}
+#report h1{margin:12px 0}
+#report .stat{text-align:center}
+#report .log{font-size:15px}#report{overflow-wrap:anywhere}
+.tip{color:#406452;font-size:14px;margin-top:8px}
+@media(max-width:1100px){
+.grid{grid-template-columns:29fr 49fr 25fr;gap:10px}
+.panel{padding:14px}.clients{padding:14px 6px}.person{padding:12px 6px;gap:7px}
+.hero:before{background:linear-gradient(90deg,#e4eedc 35%,transparent 75%)}
+.intro{padding:20px}
+}
+@media(max-width:900px){
+.grid{grid-template-columns:1fr 1.7fr}.side{grid-column:1}.work{grid-column:2;grid-row:1/3}
+.hero canvas{right:-70px}.intro{width:60%}
+}
+@media(max-width:700px){
+nav{height:58px}.logo{font-size:17px;gap:6px}.mark{transform:scale(.82)}.logo span{display:none}
+nav .flex{gap:0}nav button.soft{padding:8px}
+.hero{margin:10px 0;border-radius:14px}
+.hero canvas{height:100px;right:-65px;top:auto;bottom:0}
+.hero:before{background:linear-gradient(90deg,#e4eedc 1%,transparent 46%),linear-gradient(#e4eedc 44%,transparent 70%)}
+.intro{width:100%;padding:12px 15px 65px}.intro p{font-size:13px}.track{max-width:100px}.people{position:relative}.track{margin-top:10px}.track i{width:16px}
+h1{font-size:23px;margin:2px 0}
+.grid{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.clients{padding:10px}.people{display:flex;overflow:auto;gap:6px;position:relative}
+.person{min-width:92px;flex-direction:column;padding:7px 3px;gap:3px;text-align:center}.person .row{flex-direction:column;gap:3px}
+.person small{display:none}.person .face{width:35px;height:35px}.person b{font-size:14px}.clients .head{margin-bottom:7px}
+.work{scroll-margin-top:8px}.big{width:46px;height:46px}
+.action{padding:10px}.quote{margin:10px 0}.head{margin-bottom:8px}
+.stats{margin:10px 0}.panel{border-radius:14px}
+}
+@media print{nav,.noprint,dialog{display:none!important}body,.panel{background:white}.panel{border:0}.log{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><div class="logo"><i class="mark"></i>青禾护肤小店<span>客户关系管理实训</span></div>
+<div class="flex"><button class="soft" onclick="guide()">玩法说明</button><button class="soft" onclick="resetGame()">重新开始</button></div></nav></header>
+<main id="app" class="wrap"></main>
+<dialog id="box" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button class="close" aria-label="关闭" onclick="box.close()">×</button></div><div id="content"></div></dialog>
+<script>
+'use strict';
+const app=document.getElementById('app'), box=document.getElementById('box');
+const days=[
+ ['开门，迎接新客','你有五天时间开发新客、维护会员、解决售后。第一天先安排三次服务。'],
+ ['一条紧急售后消息','周女士的订单出了问题。今天营业结束前，她希望得到首次回应。'],
+ ['临时变动的预约','沙龙时间提前了。看看谁的安排会受影响，同时留意昨天的售后。'],
+ ['会员活动上线','系统准备发送促销消息。请核对会员意愿，安排今天的服务。'],
+ ['兑现你的承诺','今天是最后一个营业日。看看谁还在等回复，哪些问题已经解决。']
+];
+const people=[
+ ['林晓','直播间','新咨询','资料咨询','体验回访'],
+ ['许然','药房沙龙','活动咨询','预约安排','到店体验'],
+ ['苏宁宁','线下专柜','到店咨询','出行准备','体验回访'],
+ ['周女士','电商订单','已购客户','收货异常','售后进度'],
+ ['唐婧','会员商城','老会员','联系偏好','补货提醒']
+];
+const profiles=['待确认','成分资料','到店体验','便携装','破损售后','按需补货'];
+const tags=[1,2,3,4,5];
+const key='qinghe.practice.v1';
+function initial(){
+ return {day:1,left:3,samples:2,selected:0,log:[],finished:false,blast:false,
+ clients:people.map(()=>({stage:0,ready:1,tag:0,remind:0,memo:'',loss:0,first:0}))};
+}
+let game=initial();
+try{const saved=localStorage.getItem(key);if(saved)game=JSON.parse(saved)}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(game))}catch{}}
+function esc(t){return String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+function modal(title,html){
+ document.getElementById('title').textContent=title;
+ document.getElementById('content').innerHTML=html;
+ if(!box.open)box.showModal();
+ box.scrollTop=0;
+}
+function go(text,fn){return '<button class="main full" onclick="'+fn+'">'+text+'</button>'}
+function guide(){
+ modal('独立经营五天',`
+ <p>你是青禾护肤小店的客户经理。用五个营业日争取新客、照顾老客，并把售后问题处理到底。</p>
+ <div class="log"><b>每天 3 次行动，全店仅有 2 份体验装</b>点击客户查看消息，选择一次服务就用掉一次行动。查看记录、整理档案和设提醒都免费。剩余行动当天清零。</div>
+ <div class="log"><b>客户会记得你的承诺</b>处理结果可能隔天才回来。留意标红的时限和客户的联系意愿。提醒会把客户排到当天列表前面。</div>
+ <div class="log"><b>怎样获得好评</b>三位新客各 10 分，老客服务 15 分，售后 25 分，档案与跟进管理 30 分。按实际需求提供资料或体验也能获得认可。</div>
+ <p class="sub">个人模拟实训 · 情节、人物、资源和评分均为虚构。进度保存在当前浏览器，建议在同一窗口完成。</p>${go('回到小店','box.close()')}`);
+}
+function resetGame(){
+ modal('重新开始经营？','<p>重新开始会清除本局的客户记录和进度。</p>'+go('确认重新开始','game=initial();box.close();render();window.scrollTo(0,0)')+'<button class="outline full" onclick="box.close()">保留本局</button>');
+}
+
+// 每个动作包含处理结果、进入的阶段、等待天数和所需物资。
+function scenario(id){
+ const c=game.clients[id], s=c.stage, d=game.day;
+ const choices=[];
+ function add(title,detail,next,reply,delay=0,sample=false){
+   choices.push({title,detail,next,reply,delay,sample});
+ }
+ function view(status,message,urgent=false){
+   return {status,message,urgent,choices};
+ }
+ if(s===3)return view('已完成',c.last);
+ if(s===4)return view('已结束',c.last);
+ if(s===5)return view('已流失',c.last);
+ if(s===6){
+   add('重新了解需求','请客户说说最关心的事情，按反馈调整服务。',1,[
+    '我只想先核对成分，资料发在直播平台就好。',
+    '我周三在附近，想先到店了解一下。请在小程序里发预约。',
+    '我要出差，想要便携装。明天闭店之前能领到吗？'
+   ][id]);
+   return view('尚有顾虑','这张活动海报上有好多商品，我还没想好适合哪种。');
+ }
+ if(id===0){
+   if(!s){
+    add('了解选购顾虑','询问她想核对什么信息、希望怎样收到回复。',1,'上次买的东西香味太浓。想先看看完整成分表，只在直播平台回复我就好。');
+    add('直接寄体验装','使用 1 份体验装，邀请她明天反馈。',2,'我同意试用，但我其实想先看看成分。明天在平台上再说吧。',1,true);
+    add('发送热卖套装海报','介绍销量和限时优惠。',6,'我还没看明白，这里面哪款符合我的要求呢？');
+    return view('首次咨询','我在直播里看到你们的面霜，之前买过几次都没用完。这次想先了解一下。');
+   }
+   if(s===1){
+    add('在平台发送产品资料','提供完整成分表、包装说明和店铺咨询入口，约好次日答疑。',2,'我先对照一下包装，明天你再问我吧。',1);
+    add('安排免费试用','附上成分表，使用 1 份体验装，约好次日回访。',2,'我收到了资料，愿意先领一份。明天在这里聊。',1,true);
+    return view('等资料',c.last);
+   }
+   add('按约在平台答疑','回到她关心的成分问题，说明查询和下单入口。',3,'成分表看懂了，我自己在官方店买了小包装。以后有问题还来这里问。');
+   add('邀请加入优惠群','发送入群链接和整套购买优惠。',4,'我先不加群了，还是等下次有空再看吧。');
+   return view('待回访','我看了包装，想再确认一下，在哪里能查到不同规格的成分表？');
+ }
+ if(id===1){
+   if(d<3&&s===0){
+     add('预约周三下午到店','锁定专柜体验时段，通过小程序发送确认单。',1,'已收到预约单。周三见，时间有变化请在小程序提醒我。');
+     add('发线上选购攻略','整理畅销产品和会员权益。',6,'谢谢。我更想去现场看看，尤其想知道能不能试用。');
+     return view('活动咨询','我在药房沙龙听过介绍。周三正好路过你们店，可以来体验一下吗？');
+   }
+   if(d<3)return view('已预约',c.last);
+   if(s!==2){
+     add('确认午间到店时间','用小程序询问能否改到午间，保留体验席。',2,'幸好你提醒我。我中午能来，帮我留一下位置。');
+     add('改发线上体验资料','发出本次活动的资料和下次预约入口。',4,'今天来不及了，我先看资料。以后有合适的场次再约。');
+     return view('时间变更',s===1?'我下午会按之前的预约过来，时间没变吧？':'我现在还能参加今天的专柜体验吗？',true);
+   }
+   add('安排现场体验','核对需求，展示产品信息，留下自助预约入口。',3,'今天试到了想了解的产品。我收藏了预约入口，下次想带朋友一起来。');
+   add('提供居家体验装','使用 1 份体验装，附上包装说明和咨询入口。',3,'带回去慢慢了解更方便。我已经收藏了你们的小程序。',0,true);
+   return view('已到店','我到店了，午休时间有限，希望先了解一下你们的基础护理产品。',true);
+ }
+ if(id===2){
+   if(s===0||s===1){
+     if(!s)add('询问出行安排','确认出发时间、携带需求和预算。',1,'周三一早走，预算 60 元。想先看看小包装，周四可以在小程序回访。');
+     add('预留便携体验装','使用 1 份体验装，安排到店领取，约周四回访。',2,'刚好可以放进随身包。我已领到，周四可以在小程序问我。',4-d,true);
+     add('提供便携装选购清单','列出 39 元旅行装的规格、价格和到店自提方式。',2,'这个价格合适，我买一套带走吧。周四可以在小程序联系。',4-d);
+     if(!s)add('推荐大瓶家庭套装','介绍均价更低的家庭套装。',6,'我一个人出门，行李没那么多地方。');
+     return view('出行咨询',s?c.last:'我过几天要出差，行李箱快装满了。店里有什么方便带的产品吗？',d===2);
+   }
+   add('回访出行体验','询问包装是否方便，按需求提供购买入口。',3,'一路都没有漏，规格也刚好。返程后我还想再买一套。');
+   add('推送家庭装优惠','给她介绍会员大容量组合。',4,'我现在还在出差，大包装用不上。');
+   return view('旅途回访','刚到酒店，之前说今天可以联系我。');
+ }
+ if(id===3){
+   if(d===1)return view('运输中','昨天买的礼盒已发货，准备周末送人。物流显示明天到。');
+   if(!s){
+     add('受理并核实破损','致歉，按订单核对商品、破损范围与客户诉求，创建售后记录。',1,'照片已上传，外盒压坏了，瓶子完好。周末要送人，希望能换一盒，今天请给个方案。');
+     add('先送一张补偿券','发放下次购物可用的抵用券，保留原订单。',8,'我急着送人。优惠券解决不了盒子破损的问题，能帮忙登记吗？');
+     return view('破损投诉','礼盒刚送到，打开快递发现盒子压坏了！周末要用，今天能给我回复吗？',true);
+   }
+   if(s===8){
+     add('补办破损登记','核实照片与订单，确认她希望更换礼盒。',1,'已补充照片和订单信息。希望尽快换一盒，我周末要送人。');
+     return view('投诉升级',c.last,true);
+   }
+   if(s===1){
+     add('安排同款换货','核实库存，发出替换礼盒，约定次日确认收货。',2,'单号收到了。明天我收到后，请再帮我确认一下。',1);
+     add('协商退货退款','客户同意后安排上门取件，次日确认退款。',7,'那我另买一份礼物，明天请帮我查一下退款进度。',1);
+     return view('待定方案',c.last,true);
+   }
+   add(s===7?'核对退款到账':'核对换货签收','确认处理结果和满意度，补齐售后记录。',3,s===7?'退款已到账，谢谢你记得跟我确认。':'新礼盒完好，赶上送礼了。事情解决得很及时。');
+   add('按系统进度结案','根据平台状态结束服务。',4,'系统显示处理完成。我还想确认结果，工单却已经关闭了。');
+   return view('待确认',s===7?'平台显示退款已发起。我想确认一下这笔款。':'替换件显示已送达。你昨天说会来确认一下。',true);
+ }
+ if(!s){
+   add('设为仅接收服务通知','关闭营销推送，保留订单服务与客户主动约定的提醒。',1,'谢谢。周四我只想知道常买的那款补货了没有。');
+   add('暂停所有主动联系','停止推送，保留商城自助查询入口。',9,'好的，我自己查库存。有问题我会主动来问。');
+   return view('联系偏好',game.blast?'我已经说过不想收促销了，怎么又收到一条？我还是想知道补货时间。':'最近活动通知太多，请别再发优惠了。常买的乳液什么时候有货？',d>=4);
+ }
+ if(s===9){
+   add('回复商城库存咨询','确认原规格库存与自助下单入口。',2,'这款正好，我自己下单了。请明天确认有没有成功发货。',1);
+   return view('主动咨询','我在商城看到有货了，能帮我确认是原来那个规格吗？');
+ }
+ if(s===1){
+   add('按约发送到货提醒','仅发送原规格库存、价格与订单入口。',2,'谢谢，我已经下单。明天麻烦帮我看一下发货状态。',1);
+   add('发送满减组合','把补货信息和会员活动打包推送。',4,'我只想补货，还是收到了促销。以后我自己去别家看吧。');
+   return view('已到货','商城显示可能补货了。请只告诉我原规格有没有货。');
+ }
+ add('核实并反馈物流','确认订单和发货单，按约回复，保留现有联系偏好。',3,'看到物流了，谢谢。以后需要补货我会再来找你。');
+ return view('查发货','昨天的订单能查到物流了吗？');
+}
+
+function current(id){
+ const c=game.clients[id];
+ if(c.ready>game.day)return {status:'周'+week(c.ready)+'反馈',message:c.last,choices:[],waiting:true};
+ return scenario(id);
+}
+function week(d){return '一二三四五六日'[d-1]}
+function done(c){return [3,4,5].includes(c.stage)}
+function due(c){return !!c.remind&&c.remind<=game.day&&!done(c)}
+function record(id,title,msg){
+ game.log.push({id,day:game.day,title,msg});
+}
+function take(i){
+ const id=game.selected,c=game.clients[id],a=current(id).choices[i];
+ if(!a||!game.left||game.finished||a.sample&&!game.samples)return;
+ if(!c.first)c.first=game.day;
+ if(c.remind){
+   if(c.remind===game.day)c.kept=true;
+   if(c.remind<=game.day)c.remind=0;
+ }
+ if(c.stage===0&&[2,6].includes(a.next)&&id!==3){
+   c.loss=2;
+   c.reason='首次服务未先了解需求，扣 2 分。';
+ }
+ if(id===2&&c.stage===1&&a.sample)c.travelKit=true;
+ if(id===0&&c.stage===1&&a.sample)c.sentInfo=true;
+ if(a.next===8){c.loss+=5;c.reason='补偿券未解决礼盒破损，投诉升级，扣 5 分。'}
+ if(a.sample)game.samples--;
+ game.left--;
+ c.stage=a.next;
+ c.ready=game.day+a.delay;
+ c.last=a.reply;
+ if(done(c))c.remind=0;
+ record(id,a.title,a.reply);
+ render();
+ modal(people[id][0]+' 的回复',`<div class="quote">${a.reply}</div>
+ <p class="sub">本次使用 1 次行动${a.sample?'和 1 份体验装':''} · 今日还可行动 ${game.left} 次</p>
+ ${a.delay?'<p class="tip">下次可跟进时间为周'+week(c.ready)+'。</p>':''}
+ ${go(done(c)?'整理客户档案':'整理档案与提醒','editCard()')}
+ <button class="outline full" onclick="box.close()">返回经营台</button>`);
+}
+function editCard(){
+ const id=game.selected,c=game.clients[id];
+ let reminders='<option value="0">暂不设置</option>';
+ if(due(c))reminders='<option value="'+c.remind+'">本次提醒将在服务后解除</option>';
+ else if(!done(c))for(let n=game.day+1;n<=5;n++)reminders+='<option value="'+n+'" '+(c.remind===n?'selected':'')+'>周'+week(n)+'</option>';
+ modal(people[id][0]+' · 客户档案',`
+ <p class="sub">最近消息</p><div class="quote">${esc(current(id).message)}</div>
+ <label for="tag">主要需求</label><select id="tag">${profiles.map((t,i)=>'<option value="'+i+'" '+(c.tag===i?'selected':'')+'>'+t+'</option>').join('')}</select>
+ ${done(c)||game.day===5?'':'<label for="remind">下次跟进提醒</label><select id="remind">'+reminders+'</select>'}
+ <label for="memo">服务记录</label><textarea maxlength="160" rows="3" id="memo" placeholder="写下具体需求、联系意愿或下次要办的事">${esc(c.memo)}</textarea>
+ <div class="sub">请使用虚构信息。保存档案不消耗行动。</div>${go('保存档案','saveCard()')}`);
+}
+function saveCard(){
+ const c=game.clients[game.selected];
+ c.tag=Number(document.getElementById('tag').value);
+ c.memo=document.getElementById('memo').value.trim();
+ const sel=document.getElementById('remind');
+ if(sel&&c.remind!==game.day)c.remind=Number(sel.value);
+ box.close();render();
+}
+function logs(entries){
+ return entries.map(e=>`<div class="log"><b>周${week(e.day)} · ${people[e.id][0]} · ${e.title}</b>${esc(e.msg)}</div>`).join('')||'<p class="sub">本局还没有服务记录。</p>';
+}
+function historyBox(only){
+ modal(only?'客户往来记录':'五天经营记录',logs(game.log.filter(e=>!only||e.id===game.selected).reverse())+go('返回','box.close()'));
+}
+function notices(){
+ const d=game.day,tasks=[];
+ function push(i,t){tasks.push([i,t])}
+ game.clients.forEach((c,i)=>{
+   const v=current(i);
+   if(v.urgent)push(i,people[i][0]+' · '+v.status);
+   else if(due(c))push(i,people[i][0]+' · '+(c.remind===d?'今日提醒':'已过提醒时间'));
+   else if(c.stage===2&&v.choices.length)push(i,people[i][0]+' · '+v.status);
+ });
+ return tasks;
+}
+function endDay(){
+ const d=game.day,risks=[];
+ if(d===1&&game.clients[1].stage!==1)risks.push('许然还没有确认预约，周三临时安排会更费力。');
+ if(d===2&&game.clients[3].stage===0)risks.push('周女士今天收不到首次回复，会错过售后响应时限。');
+ if(d===2&&game.clients[2].stage!==2)risks.push('苏宁宁明早就要出差，将错过到店选购时间。');
+ if(d===3&&![3,4].includes(game.clients[1].stage))risks.push('今天的到店体验即将结束，许然会错过这次活动。');
+ if(d===4&&!game.clients[4].stage)risks.push('促销将按原名单发出，唐婧仍在名单里。');
+ game.clients.forEach((c,i)=>{
+   if(due(c)&&c.remind===d)risks.push(people[i][0]+' 的提醒尚未处理。');
+ });
+ modal(d===5?'结束本次经营？':'结束周'+week(d)+'的营业？',
+ '<p>今天已使用 '+(3-game.left)+' 次行动。'+(game.left?'余下 '+game.left+' 次将在闭店后清零。':'')+'</p>'+
+ risks.map(t=>'<div class="note">'+t+'</div>').join('')+
+ (d===5?'<p>请确认已整理档案。提交后可以查看个人复盘。</p>':'')+
+ go(d===5?'提交并查看复盘':'确认闭店，进入周'+week(d+1),'advance()')+
+ '<button class="outline full" onclick="box.close()">继续整理</button>');
+}
+function advance(){
+ const d=game.day,[a,b,c,f,m]=game.clients;
+ if(d===1&&b.stage!==1){b.loss+=3;b.lateBooking=true}
+ if(d===2){
+   if(!f.stage){f.loss+=8;record(3,'首次回应超时','我昨天一直在等，今天请一定给我答复。')}
+   else if(f.stage===1||f.stage===8){f.loss+=3;record(3,'方案延期','已经等了一天，我还没有收到明确的处理方案。')}
+   if(c.stage!==2){c.stage=5;c.last='我出发了，在车站买到了旅行装。';record(2,'错过出行时间',c.last)}
+ }
+ if(d===3&&c.travelKit&&c.stage===2){
+   c.stage=3;c.last='谢谢你提前问清了行程。体验装用起来很方便，我在小程序主动订了旅行套装，周四不用再联系我啦。';
+   
+   c.remind=0;
+   record(2,'旅途中主动下单',c.last);
+ }
+ if(d===3&&![3,4].includes(b.stage)){
+   b.stage=5;b.last='这次没赶上体验，我近期没时间再来了。';record(1,'错过活动',b.last);
+ }
+ if(d===4&&a.sentInfo&&a.stage===2){
+   a.stage=3;a.last='资料看过了，也拿到了体验装。我在官方店下了单，后面有需要我会主动来问。';
+   a.remind=0;
+   record(0,'主动下单',a.last);
+ }
+ if(d===4&&!m.stage){game.blast=true;m.loss=8;record(4,'促销已发出','唐婧要求停发优惠后，又收到了一条活动推送。')}
+ game.clients.forEach(c=>{if(due(c)&&c.remind===d)c.missed=true});
+ if(d===5){game.finished=true;box.close();render();window.scrollTo(0,0);return}
+ game.day++;game.left=3;
+ game.selected=notices()[0]?.[0]??game.clients.findIndex((c,i)=>current(i).choices.length);
+ if(game.selected<0)game.selected=0;
+ box.close();render();window.scrollTo(0,0);
+ const events=[
+  '',
+  ['破损投诉','周女士发来礼盒破损照片。请在今天闭店前首次回应，确认她需要怎样的帮助。'],
+  ['沙龙时间提前',b.stage===1?'场地临时调整，周三下午的体验改到中午。许然还拿着原预约单，今天需要重新确认并安排体验。':'临时空出一个午间体验位，许然还有机会参加。今天闭店后席位失效。'],
+  ['营销名单即将发送',m.stage?'系统已按你设置的联系偏好将唐婧移出促销名单。今天原规格乳液恢复供货。':'唐婧仍在今夜的促销名单上。她之前提出了联系要求，今天原规格乳液也恢复供货。'],
+  ['最后一个营业日','请核对客户的最新反馈，检查售后结果、服务记录和仍未兑现的约定。']
+ ][d];
+ if(d<4)modal(events[0],'<p>'+events[1]+'</p>'+(d===3&&c.travelKit?'<div class="quote">苏宁宁主动发来消息 · '+c.last+'</div>':'')+go('查看相关客户','box.close();selectClient('+(d===1?3:d===2?1:4)+')'));
+}
+function selectClient(id){
+ game.selected=id;render();
+ if(innerWidth<=700)document.querySelector('.work').scrollIntoView({block:'start'});
+}
+function pips(n,total){return '<div class="pips">'+Array.from({length:total},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'}
+function render(){
+ save();
+ if(game.finished){report();return}
+ const id=game.selected, c=game.clients[id],v=current(id),d=game.day,tasks=notices();
+ const order=people.map((_,i)=>i).sort((x,y)=>priority(y)-priority(x));
+ function priority(i){return (current(i).urgent?4:0)+(due(game.clients[i])?2:0)+(current(i).choices.length?1:0)}
+ const list=order.map(i=>{
+   const item=current(i),client=game.clients[i];
+   return `<button class="person ${id===i?'active':''}" aria-pressed="${id===i}" onclick="selectClient(${i})">
+    <canvas class="face" data-id="${i}"></canvas><div class="grow"><div class="row"><b>${people[i][0]}</b>
+    <span class="tag ${item.urgent?'hot':!item.choices.length?'wait':''}">${item.status}</span></div>
+    <small>${due(client)?'● 跟进提醒 · ':''}${people[i][1]}</small></div></button>`;
+ }).join('');
+ const actions=v.choices.map((a,i)=>`<button class="action" onclick="take(${i})" ${!game.left||a.sample&&!game.samples?'disabled':''}>
+ <div class="grow"><b>${a.title}${a.sample&&!game.samples?' · 已发完':''}</b><small>${a.detail}</small></div><i>›</i></button>`).join('');
+ const tips=[
+  '只有两份体验装。先判断谁需要试用，谁只想要资料。',
+  '破损售后需在当天先回应。登记、解决问题、确认结果各占一次行动。',
+  '今天中午的席位只保留到闭店。确认预约后，还要安排体验。',
+  '今晚系统会向名单内的会员发送活动消息。检查唐婧的联系偏好。',
+  '最后一天，完成必要回访并核对五份档案。'
+ ];
+ app.innerHTML=`
+ <section class="hero"><canvas id="shop" aria-hidden="true"></canvas><div class="intro">
+ <div class="day">第 ${d} / 5 天　·　周${week(d)}</div>
+ <h1>${days[d-1][0]}</h1><p>${days[d-1][1]}</p>
+ <div class="track">${days.map((_,i)=>'<i class="'+(i<d?'lit':'')+'"></i>').join('')}</div></div></section>
+ <div class="grid">
+ <section class="panel clients"><div class="row head"><h2>客户列表</h2><small>共 5 人${innerWidth<=700?' · 左右滑动':''}</small></div><div class="people">${list}</div></section>
+ <section class="panel work">
+ <div class="row"><div class="flex"><canvas class="face big" data-id="${id}"></canvas><div><h2>${people[id][0]}</h2><small>${people[id][1]} · ${v.status}</small></div></div>
+ <button class="outline" onclick="historyBox(true)">往来记录</button></div>
+ <div class="quote">${esc(v.message)}</div>
+ ${v.urgent?'<div class="note">'+['','今日闭店前完成活动安排。','明早出发，今天是最后一次到店机会。',c.stage===0?(d===2?'今日闭店前需要首次回复。':'首次回应已逾期，客户仍在等待。'):'售后工单仍需处理，请及时跟进。',game.blast?'客户已收到不希望接收的促销。':'今晚闭店后将自动发送活动信息。'][id]+'</div>':''}
+ <div class="row"><div class="grow"><h3>客户档案</h3><small>${profiles[c.tag]} · ${c.remind?'周'+week(c.remind)+'提醒':'无提醒'}</small></div><button class="soft" onclick="editCard()">编辑档案</button></div>
+ ${c.memo?'<p class="tip" style="overflow-wrap:anywhere;white-space:pre-wrap">'+esc(c.memo)+'</p>':''}
+ <div class="section"><div class="row"><h3>安排服务</h3><small>${v.choices.length?'每次消耗 1 行动':'今日无需行动'}</small></div>
+ ${!game.left?'<div class="note">今天的行动已用完。可以继续整理档案，或结束营业。</div>':''}
+ ${actions||'<p class="tip">'+(done(c)?'本次服务已结束，可整理客户档案。':'下一次反馈预计在周'+week(c.ready>d?c.ready:id===3?2:3)+'到达，可先安排其他客户。')+'</p>'}
+ </div>
+ </section>
+ <aside class="panel side"><div class="row"><h2>今日经营台</h2><span class="tag">营业中</span></div>
+ <div class="stats"><div class="stat"><small>剩余行动</small><strong>${game.left} <small style="display:inline">/ 3</small></strong>${pips(game.left,3)}</div>
+ <div class="stat"><small>体验装库存</small><strong>${game.samples} <small style="display:inline">份</small></strong>${pips(game.samples,2)}</div></div>
+ <div class="row"><h3>待办提醒</h3><small>${tasks.length} 项</small></div>
+ ${tasks.map(([i,t])=>'<button class="todo" onclick="selectClient('+i+')">'+t+'</button>').join('')||'<p class="tip">暂无到期提醒。可主动查看客户咨询。</p>'}
+ <div class="section"><h3>店长手记</h3><p class="tip">${tips[d-1]}</p></div>
+ ${go(d===5?'结束营业，查看复盘':'结束今天的营业 →','endDay()')}
+ <button class="soft full" onclick="historyBox(false)">经营记录 · ${game.log.length}</button></aside>
+ </div>`;
+ drawShop();
+ document.querySelectorAll('.face').forEach(el=>portrait(el,Number(el.dataset.id)));
+ const el=document.querySelector('.active');
+ if(innerWidth<=700)el.parentNode.scrollLeft=el.offsetLeft-el.parentNode.offsetLeft-8;
+}
+
+function report(){
+ const [a,b,c,f,m]=game.clients;
+ const correct=game.clients.filter((k,i)=>k.tag===tags[i]&&k.first).length;
+ const kept=game.clients.filter(k=>k.kept&&!k.missed).length;
+ const points=game.clients.map((k,i)=>{
+   let value=k.first?3:0;
+   if(k.stage===3)value=[10,10,10,25,15][i];
+   else if(k.stage===4)value=[5,6,5,12,6][i];
+   else if(k.stage===5)value=0;
+   else if(k.stage===2||k.stage===7)value=i===3?15:i===4?9:6;
+   else if(k.stage===1||k.stage===9)value=i===3?7:i===4?6:4;
+   if(i===3&&k.stage===8)value=2;
+   return Math.max(0,value-k.loss);
+ });
+ const parts=[points[0]+points[1]+points[2],points[4],points[3],correct*4+Math.min(2,kept)*5];
+ const total=parts.reduce((v,t)=>v+t,0);
+ const coaching=[
+   a.loss?'林晓最初希望先核对成分。先问清她的顾虑可以节省体验装或减少无效推送。':'林晓更重视产品资料。按约在原平台答疑，让她自己决定购买。',
+   b.stage===5?'活动当天要留出确认时间和接待两次行动。':b.lateBooking?'提前锁定时段可以减少临时安排。':'活动变更后，重新确认到店时间才能兑现预约。',
+   c.stage===5?'提前问清出发时间，最迟周二准备好便携产品。':'出行时间决定服务期限。便携装的预算和规格比整套折扣更重要。',
+   !f.first||f.first>2?'周二就要首次回应并登记破损，避免客户反复催促。':f.stage!==3?'系统显示完成后，还需要核对实际收货或退款结果。':f.loss?'复查处理记录，在首次回应当天落实可执行的方案。':'核实破损、协商方案、确认结果，三次服务形成了完整记录。',
+   game.blast||m.stage===4?'客户要求停收促销。补货提醒应单独按约发送。':'根据客户意愿设置消息范围，保留她主动要求的服务。'
+ ];
+ app.innerHTML=`<article class="panel" id="report"><div class="day">个人实训报告　·　青禾护肤小店</div>
+ <h1>${total} 分 · ${total>=90?'客户愿意再来':total>=70?'建立了初步信任':'还有客户在等你'}</h1>
+ <p>五天内完成 ${game.log.filter(e=>!['首次回应超时','方案延期','错过出行时间','错过活动','促销已发出' ,'旅途中主动下单','主动下单'].includes(e.title)).length} 次行动，使用 ${2-game.samples} 份体验装，${game.clients.filter(k=>k.stage===3).length} 位客户认可本次服务。</p>
+ <div class="stats" style="flex-wrap:wrap">${parts.map((p,i)=>'<div class="stat"><small>'+['开发新客','维护老客','处理售后','关系管理'][i]+'</small><strong>'+p+'<small style="display:inline"> / '+[30,15,25,30][i]+'</small></strong></div>').join('')}</div>
+ <h2>客户最后的反馈</h2>
+ ${game.clients.map((k,i)=>`<div class="log"><div class="row"><b>${people[i][0]} · ${current(i).status}</b><span class="tag">${points[i]} / ${[10,10,10,25,15][i]} 分</span></div>
+ <div class="quote">${esc(k.last||current(i).message)}</div>
+ <p>你的分类为「${profiles[k.tag]}」，${k.first?'客户主要需求为「'+profiles[tags[i]]+'」':'本次尚未开始服务'}。${k.missed?'有提醒未按时处理。':k.kept?'按提醒跟进。':''}</p>
+ ${k.memo?'<p>服务记录 · '+esc(k.memo)+'</p>':''}
+ <p class="tip">${k.reason||''}${k.lateBooking?'首日未确认预约，扣 3 分。':''}${k.loss&&i===3&&k.first!==2?'首次响应超时，扣 8 分。':''}${k.loss&&i===3&&k.first===2&&k.loss%5===3?'当天未落实处理方案，扣 3 分。':''}${i===4&&game.blast?'停发请求未生效，扣 8 分。':''}${coaching[i]}</p></div>`).join('')}
+ <div class="section"><h2>回看你的安排</h2><p>已服务且需求分类准确的档案有 ${correct} 份，每份 4 分。按提醒日期完成跟进且未漏掉提醒的客户有 ${kept} 位，每位 5 分，最多计 2 位。文字记录供个人复盘。</p>
+ <details open><summary>逐日经营记录</summary>${logs(game.log)}</details></div>
+ <div class="flex noprint">${go('打印或另存为 PDF','window.print()')}<button class="outline full" onclick="resetGame()">再经营一次</button></div></article>`;
+}
+// 绘制店面和人物，离线使用时也能显示完整场景。
+function painter(canvas,w,h){
+ canvas.width=w*2;canvas.height=h*2;
+ const g=canvas.getContext('2d');g.scale(2,2);
+ function rect(x,y,a,b,color,r=0){g.fillStyle=color;g.beginPath();g.roundRect(x,y,a,b,r);g.fill()}
+ function oval(x,y,a,b,color,angle=0){g.fillStyle=color;g.beginPath();g.ellipse(x,y,a,b,angle,0,Math.PI*2);g.fill()}
+ function poly(color,...points){g.beginPath();g.fillStyle=color;for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);g.closePath();g.fill()}
+ function line(color,b,...points){g.beginPath();g.lineWidth=b;g.strokeStyle=color;g.lineCap='round';for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);g.stroke()}
+ return {g,rect,oval,poly,line};
+}
+function portrait(canvas,id){
+ const {rect,oval,line,poly}=painter(canvas,80,80);
+ const hair=['#543a30','#2f3d45','#7e4d31','#493136','#493d35'][id];
+ const clothes=['#458773','#c87354','#db9946','#9d718c','#51678c'][id];
+ rect(0,0,80,80,['#cbe4d8','#fae6c9','#fae3d9','#ede0ee','#dae7f0'][id]);
+ if(id===2)oval(52,15,14,13,hair);
+ oval(40,39,25,id===3?25:28,hair);
+ if(id===0||id===4)rect(16,34,48,40,hair,8);
+ oval(40,84,33,24,clothes);
+ rect(34,51,12,16,'#ebae86',5);
+ poly('#fff7df',28,61,40,68,52,61,46,75,40,69,34,75);
+ oval(40,39,19,22,'#ffd5aa');
+ oval(29,22,15,8,hair,-.61);oval(53,24,13,7,hair,.8);
+ if(id===0)oval(39,22,18,9,hair);
+ for(const x of [32,48]){
+  oval(x,40,1.7,2.4,'#422c29');oval(x+(x===32?-3:3),46,4,2,'#f1a18b');
+  if(id===1||id===4){oval(x,41,7,6,'#59443e');oval(x,41,5.7,4.7,'#ffdbb7');oval(x,40,1.6,2,'#422c29');line('#59443e',1.5,38,40,42,40)}
+ }
+ line('#974938',1.5,36,50,40,52,44,50);
+ if(id===3)oval(59,48,2.5,3,'#fff7d8');
+}
+function drawShop(){
+ const {g,rect:r,oval:o,line:l,poly:p}=painter(document.getElementById('shop'),760,220);
+ const wood='#b4734b', edge='#365e51', cream='#fff4d7',jade='#448477';
+ r(0,0,760,220,'#f2dfbf');
+ r(0,0,760,10,'#ce9269');
+ r(0,10,760,4,'#fef1ce');
+ r(105,0,270,190,'#5e9281',90);
+ r(113,8,254,179,'#dbf0eb',85);
+ r(117,15,246,166,'#b4d9ce',81);
+ for(let i=0;i<18;i++){
+   const x=136+(i*53)%205,y=68+(i*29)%90;
+   o(x,y,26,31,i%2?'#86b6a0':'#98c6a6');
+ }
+ for(const x of [175,236,297])r(x,10,7,164,cream);
+ r(112,76,254,7,cream);
+ r(105,165,270,13,wood,3);
+ p('#fffadb66',162,20,210,20,145,161,97,161);
+ p('#fffadb55',245,20,265,20,202,161,182,161);
+ function bottle(x,y,w,h,col,cap){
+  r(x+w*.24,y-h-6,w*.52,9,cap,2);r(x,y-h,w,h,col,3);
+  r(x+2,y-h*.7,w-4,h*.43,'#fff6db',1);
+  r(x+3,y-h*.63,w-6,2,'#92a990');
+  r(x+1,y-h+2,2,h*.75,'#ffffff61',1);
+ }
+ function plant(x,y,s){
+  g.save();g.translate(x,y);g.scale(s,s);
+  for(let j=0;j<12;j++){
+   const a=Math.sin(j*5)*36,b=-22-(j*17)%39;
+   l('#42725a',2,0,0,a,b);o(a,b,8,19,['#599266','#447a59','#8cae66','#305e4a'][j%4],a/37);
+  }
+  p('#ba623f',-23,-4,23,-4,17,32,-17,32);
+  r(-26,-9,52,10,'#e49564',3);r(-13,3,5,24,'#dc8054',2);
+  g.restore();
+ }
+ for(const x of [416,565]){
+   r(x,20,134,165,edge,9);r(x+5,25,124,154,'#659789',6);
+   for(let j=0;j<3;j++){
+    const y=71+j*49;
+    r(x+5,y-39,124,42,'#47766a',4);
+    for(let k=0;k<5;k++){
+      const color=['#e2a45f','#aed2bc','#fff5e3','#efb4a0','#d9e7b2'][(k+j+(x===416?0:3))%5];
+      bottle(x+13+22*k,y,16,18+(k*7+j*5)%13,color,k%2?wood:'#f9e6b3');
+    }
+    r(x-2,y,138,6,'#ffdaa0',2);r(x,y+6,134,3,wood);
+   }
+ }
+ r(711,0,49,220,'#8eb49b');r(717,0,43,220,'#d6e2b2');
+ plant(740,162,1.17);plant(174,170,1.14);
+ for(const x of [320,389]){
+   l('#665943',2,x,0,x,37);o(x,52,10,12,'#fffce3');
+   p('#cb8051',x-25,52,x-10,33,x+10,33,x+25,52);r(x-26,51,52,4,'#ffd082',2);
+ }
+ // 专柜顾问
+ o(463,93,29,32,'#4c3931');o(486,71,13,13,'#4c3931');
+ r(422,120,84,74,jade,28);r(455,107,17,22,'#eab18a',5);
+ p(cream,440,121,463,134,482,121,474,156,451,156);
+ o(463,96,22,24,'#ffdaa9');o(450,77,19,8,'#4c3931',-.61);o(479,80,15,8,'#4c3931',.87);
+ for(const x of [454,472]){o(x,96,2,2.5,'#40382c');o(x+2,102,4,2,'#f6a484')}
+ l('#9c533a',1.8,458,105,463,108,468,105);r(482,132,16,9,cream,2);
+ r(230,173,486,60,'#a36143',8);r(235,180,476,50,'#df9866',5);
+ for(let i=0;i<30;i++)r(246+i*16,188,4,35,'#ca8558',2);
+ r(221,163,503,15,'#af6f4a',5);r(219,158,506,13,cream,5);
+ r(246,148,130,10,wood,3);r(266,136,88,12,'#d59d62',3);
+ for(let i=0;i<4;i++)bottle(273+i*20,136,15,20+i%2*10,['#86bead','#da9060','#f4dfb9','#739c8e'][i],cream);
+ r(530,137,12,20,edge);r(512,153,48,5,edge,3);r(491,103,90,46,edge,6);r(496,108,80,36,'#94b1a0',4);
+ o(534,125,5,10,cream,.7);o(543,129,4,7,cream,1);
+ plant(649,133,.77);
+ const shade=g.createLinearGradient(0,0,210,0);shade.addColorStop(0,'#e4eedc');shade.addColorStop(1,'#e4eedc00');r(0,0,210,220,shade);
+}
+render();
+</script>
+</body>
+</html>
