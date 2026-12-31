@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云南白药 · 数智滇药 | 企业战略认知与管理者素养</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffdf5;--ink:#203d36;--muted:#60736a;--line:#d6d9c9;--gold:#f6cd77;--green:#17644f}
+body{margin:0;background:#eeeee3;color:var(--ink);font:15px/1.6 "Microsoft YaHei",sans-serif}
+button,textarea,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:transparent;font-weight:bold;padding:10px 16px;border-radius:8px}
+button:hover{filter:brightness(.94);background-color:#e9f0df}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e89739;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+header{background:#153e36;color:white}
+.bar,main{width:min(1180px,94%);margin:auto}
+.bar,.row,.route,.speaker,.tools{display:flex;align-items:center;gap:12px}
+.bar{height:70px;justify-content:space-between}
+.brand{font-size:20px;letter-spacing:1px;font-weight:bold}
+.seal{background:var(--gold);color:#163c34;padding:3px 7px;border-radius:6px;margin-right:10px}
+.course{font-size:14px;color:#ccdfd3}
+.tools button{background:#ffffff14;font-size:14px;padding:7px 12px}
+main{padding:18px 0 30px}
+.route{gap:0;justify-content:space-between;margin-bottom:18px}
+.stop{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--muted);font-size:14px}
+.stop i{width:26px;height:26px;border:1px solid #adb8aa;border-radius:50%;text-align:center;font: bold 13px/24px Arial}
+.stop.current{font-weight:bold;color:var(--green)}
+.stop.current i,.done i{background:var(--green);color:white;border-color:var(--green)}
+.current i{box-shadow:0 0 0 4px #d1e2cc}
+.route hr{flex:1;margin:0 13px;border:0;border-top:1px dashed #aab6a8}
+
+main{padding:12px 0 0}
+.route{margin-bottom:12px}
+.layout{display:block}
+.stage{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;
+  height:clamp(530px,calc(100dvh - 136px),730px);background:#254c42;
+  box-shadow:0 5px 22px #16342b26}
+canvas{image-rendering:pixelated;display:block}
+#world{position:absolute;width:100%;height:100%;inset:0}
+.place,.pin,.taskButton{position:absolute;color:white;background:#12342df0;border:1px solid #ffffff58;border-radius:8px;font-size:13px;padding:6px 12px}
+.place{left:2%;top:12px}
+.taskButton{right:2%;top:12px;background:#163e37}
+.taskButton:hover{background:#24594a}
+.pin.reminder{width:34px;height:34px;padding:0;border-radius:50%;font:bold 22px/30px Arial;text-align:center;background:#f6cd77;color:#173e34;border:2px solid #fff3be;box-shadow:0 0 0 4px #f6cd7766,0 4px 0 #193a3299;animation:reminderPulse 1.5s ease-in-out infinite}
+.pin.reminder.found{background:#d3e8cd;color:#17644f;animation:none}
+@keyframes reminderPulse{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-100%) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.pin.reminder{animation:none}}
+.pin{transform:translate(-50%,-100%);background:#fff9e3;color:#183d30;border:2px solid #254436;box-shadow:0 3px #193a3299;padding:5px 10px;white-space:nowrap}
+.pin:after{content:"";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#254436}
+.pin.found{background:#d3e8cd}
+.pin.active{background:var(--gold)}
+.dialogue{position:absolute;top:42%;left:50%;transform:translate(-50%,-100%);width:min(460px,92%);
+  border:2px solid #244138;border-radius:13px;padding:14px 18px;background:#fffdf5fa;
+  box-shadow:0 4px 0 #183a30a6,0 10px 20px #22352b35;pointer-events:none;max-height:calc(var(--actor-top) - 62px)}
+.dialogue:after{content:"";position:absolute;top:100%;left:var(--pointer,76%);border:10px solid transparent;border-top-color:#244138}
+.speaker{align-items:flex-start;gap:12px}
+#portrait{width:56px;border-radius:9px;background:#d9e4d6;border:2px solid #bcc9b9;flex-shrink:0}
+.name{font-weight:bold;font-size:17px}
+.role{font-size:13px;font-weight:normal;color:var(--muted);margin-left:10px}
+#speech{margin:3px 0 0;font-size:16px;line-height:1.55}
+.options{display:grid;gap:8px;position:absolute;width:min(680px,94%);left:50%;transform:translateX(-50%);bottom:14px}
+.options:empty{display:none}
+.options>.primary{box-shadow:0 3px 0 #153b31;border:1px solid #e2ecd6}
+.options.reminder{width:min(420px,90%);left:2%;transform:none;bottom:14px}
+.options.reminder .feedback{border:1px solid #d6d9c9;background:#fffdf5ee}
+.options.single{width:auto;max-width:94%;white-space:nowrap}
+.options.single .primary{background:#174938;color:#fff8e0;padding:10px 28px}
+.options.decision,.options.form,.options.result{
+  background:#fffdf5fa;border:2px solid #27453b;border-radius:13px;padding:14px 18px;
+  max-height:calc(100% - 220px);overflow:auto;box-shadow:0 5px 18px #122d3160
+}
+.options.result{padding:10px 12px}
+@media(min-width:981px){
+  .options.decision,.options.result{width:min(640px,55%);left:2%;transform:none}
+  .options.decision{padding:10px 14px}
+  .options.decision .choice{padding:7px 12px}
+}
+.options.form{max-height:calc(100% - 56px);top:48px;bottom:auto}
+.stage:has(.form) .dialogue,.stage:has(.form) #pins{visibility:hidden}
+.stage:has(.form) .options{width:min(700px,94%)}
+.options.form .speaker{border-bottom:1px solid var(--line);padding-bottom:10px}
+.options.form .note{margin:0}
+.options.form .choice{padding:7px 10px}
+.options.form .budget label{margin:3px 0}
+.choice{background:#f5f4e9;border:1px solid #d9ddce;text-align:left;font-weight:500;padding:9px 12px}
+.choice:hover{background:#e0ecd9;border-color:#7fa98a}
+.primary,.primary:hover{background:var(--green);color:white}
+.shade{position:absolute;inset:0;display:grid;place-items:center;background:#092f2c69;padding:14px;z-index:2}
+.task,.report,.panel{background:var(--paper);border:2px solid #264b3f;border-radius:16px;overflow:auto;max-height:100%;box-shadow:0 8px 28px #112b2850;padding:24px;width:min(500px,100%)}
+.task .primary{width:100%;margin-top:12px}
+.task .note{background:#edf1e1}
+.task .note b{color:var(--green)}
+.task h1{margin:6px 0}
+.panel{width:min(620px,100%)}
+.report{width:min(850px,100%)}
+.report .row{position:sticky;top:-24px;background:var(--paper);padding:10px 0}
+#intro .eyebrow{font-size:14px}
+#intro h1{font-size:24px}
+#intro .note{margin:14px 0}
+#intro .note b{font-size:15px}
+#intro .task{max-height:calc(100% - 16px)}
+#intro .small{display:block;margin-top:10px}
+#intro .intro-grid .note{font-size:13px;line-height:1.45}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.intro-grid .note{margin:0}
+.intro-route{color:var(--green);font-weight:bold;margin-top:10px}
+.stage:has(.shade:not([hidden])) .dialogue,.stage:has(.shade:not([hidden])) .options,.stage:has(.shade:not([hidden])) #pins{visibility:hidden}
+.stage:has(.form) .taskButton{z-index:1}
+.eyebrow{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:1px}
+h1,h2,h3,p{margin:0}
+h1{font-size:23px;line-height:1.4;margin:8px 0 12px}
+h2{font-size:20px}
+h3{font-size:15px;margin:18px 0 8px}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.note{background:#f3f1e4;padding:12px;border-radius:9px;margin:12px 0;font-size:14px}
+.note b{display:block;color:#875322;margin-bottom:4px}
+.check{display:flex;align-items:baseline;gap:8px;margin:9px 0;font-size:14px}
+.check i{font-style:normal;flex-shrink:0;width:18px;height:18px;line-height:16px;border-radius:50%;border:1px solid #a2b1a1;text-align:center}
+.check.ok i{background:var(--green);color:white}
+.small{color:var(--muted);font-size:13px}
+
+.feedback{color:#8d491f;background:#fff0d4;padding:10px 14px;border-radius:8px}
+.good{background:#e7f1e3;color:#19563d}
+.row{justify-content:space-between}
+textarea,select{width:100%;border:1px solid #b9c7b5;background:white;padding:9px;border-radius:7px}
+textarea{resize:vertical;min-height:90px}
+.budget label{display:grid;grid-template-columns:90px 1fr 32px;align-items:center;margin:6px 0}
+input[type=range]{accent-color:var(--green);width:95%}
+.report{padding:24px}
+.report p{margin:8px 0}
+.report h3{color:var(--green);border-bottom:1px solid var(--line)}
+.report .row{flex-wrap:wrap}
+[hidden]{display:none!important}
+
+@media(max-width:980px){
+  .course{display:none}.stop{font-size:12px}.route hr{margin:0 5px}
+  .bar{height:56px}.brand{font-size:16px}.tools{gap:5px}.tools button{font-size:12px;padding:6px 8px}
+  .stage{height:clamp(540px,calc(100dvh - 116px),760px)}
+  .dialogue{padding:10px 12px;left:50%!important}
+  #speech{font-size:15px}
+  #portrait{width:46px}
+}
+@media(max-width:800px){
+  .stop{flex-direction:column;gap:3px;font-size:11px}
+  .route hr{margin:0 2px;transform:translateY(-10px)}
+  main{padding-top:10px}
+  .route{margin-bottom:10px}
+  .stage{height:clamp(530px,calc(100dvh - 122px),820px)}
+  .place,.taskButton,.pin{font-size:12px;padding:5px 7px}
+  .place,.taskButton{top:8px}
+  .dialogue{width:94%;max-height:none}
+  .dialogue:after{left:var(--pointer,65%)}
+  .options{bottom:10px}
+  .options.decision,.options.form,.options.result{padding:10px;gap:6px}
+  .options.decision,.options.result{max-height:calc(100% - 300px)}
+  .options.form{top:44px;max-height:calc(100% - 50px)}
+  .choice{padding:8px 10px}
+  .task,.panel,.report{padding:16px}
+  .report .row{top:-16px}
+}
+@media(max-width:560px){.intro-grid{grid-template-columns:1fr 1fr;gap:7px}.intro-grid .note{padding:7px;font-size:12px;line-height:1.35}.intro-route{font-size:11px;margin-top:5px}#intro .primary{padding:8px 10px}}
+@media(max-width:480px){
+  .stop{font-size:10px}.stop i{width:22px;height:22px;line-height:20px}
+  .pin{font-size:11px;padding:3px 5px}
+  .brand{font-size:14px}.seal{margin-right:4px}.tools button{padding:5px}
+  .role{margin-left:5px}.name{font-size:15px}
+  .speaker{gap:8px}#portrait{width:38px}
+  .place,.taskButton{font-size:11px}
+  .options{font-size:14px}.options .feedback{padding:8px}
+  .options.single .primary{padding:10px 18px}
+  .stage{height:clamp(510px,calc(100dvh - 118px),780px)}
+  .dialogue{padding:9px 10px}
+  #speech{font-size:14px;line-height:1.5}
+  .shade{padding:9px}
+  #intro h1{font-size:21px}
+}
+@media print{
+  header,nav,footer,button,.stage>:not(#reportLayer){display:none!important}
+  body,main,.stage,#reportLayer,.report{background:white;width:100%;height:auto;max-height:none;overflow:visible;position:static;display:block;box-shadow:none;border:0;padding:0}
+  .report p{break-inside:avoid}.report .row{position:static}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="seal">滇</span>云南白药 · 数智滇药</div><span class="course">企业战略认知与管理者素养</span><div class="tools"><button id="book" disabled>走访笔记</button><button id="restart" disabled>重新开始</button></div></div></header>
+<main>
+<nav class="route" id="route" aria-label="实训路线"></nav>
+<div class="layout" id="game">
+<section class="stage" id="stage" aria-label="实训场景">
+<canvas id="world" width="384" height="208" aria-label="你与现场人物"></canvas>
+<div class="place" id="place"></div>
+<button class="taskButton" id="taskButton">当前任务</button>
+<div id="pins"></div>
+<div id="dialogue" class="dialogue">
+<div class="speaker" id="speaker"><canvas id="portrait" width="40" height="40"></canvas><div><div class="name" id="name"></div><p id="speech" aria-live="polite"></p></div></div>
+</div>
+<div id="options" class="options"></div>
+<div class="shade" id="intro">
+<section class="task" role="dialog" aria-labelledby="introTitle">
+<div class="eyebrow">项目简报 · 不需要课前案例</div>
+<h1 id="introTitle">你将接手一项三七产区试点</h1>
+<p>你是云南白药中药资源事业部的项目负责人。今天，你要在董事长办公室接下 90 天试点，把一批三七从田间带到终端，验证品质、交易和消费者服务能否连成业务链。</p>
+<div class="intro-grid">
+<div class="note"><b>企业与问题</b>云南白药以中医药为根，向医药健康综合解决方案发展。文山三七资源好，但地块记录、批次追溯和按质定价没有连起来，顾客也查不到原料来源。</div>
+<div class="note"><b>你的授权与标准</b>你有 100 万元和 90 天，协调种植户、质量、合作社和药店。质量安全是底线，农户要优质优价，投入必须解决业务问题，扩区要凭试点证据申请。</div>
+</div>
+<div class="intro-route">路线：办公室 → 药田 → 质检室 → 交割台 → 药店 → 预算会 → 董事会。每到一处点击“!”查看线索。</div>
+<button class="primary" id="start">进入董事长办公室，与李总交谈</button>
+
+</section>
+</div>
+<div id="taskLayer" class="shade" hidden><aside class="task" id="task" role="dialog" aria-label="当前任务"></aside></div>
+<div id="modal" class="shade" hidden><section class="panel" role="dialog" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button id="close">关闭</button></div><div id="content"></div></section></div>
+<div id="reportLayer" class="shade" hidden><article class="report" id="report"></article></div>
+</section>
+</div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const escapeText = str => str.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const scenes = [
+{
+  short:"办公室", place:"第 1 天 · 昆明总部 / 董事长办公室", person:"李总", role:"董事长",
+  skill:"使命、愿景与发展目标", title:"接下文山三七试点",
+  speech:"项目简报里的问题，今天要落到一批真实的三七上。销售想先铺货，技术想先买设备。你先看桌上的战略书，再告诉我，90 天后我该凭什么决定要不要扩到其他产区？",
+  clues:[["战略书",154,"我们的使命是守护生命与健康，愿景是成为领先的医药健康综合解决方案提供商。‘1+4+1’以中医药为根，聚焦口腔、皮肤、骨伤和女性关怀，用数字化贯通研发与经营。","中医药为根，四个健康领域为重点，数字化贯通研发与经营。"]],
+  task:"向李总说明试点如何服务企业战略，再去文山查一批三七。",
+  question:"你准备把什么写进任务书？",
+  answers:[
+    ["90 天内买齐设备，按上线数量验收。","设备到位以后，怎么知道药材更可靠、农户更愿意合作？"],
+    ["先在文山验证三七能否追溯、按质结算，再决定是否扩区。","就按这个目标去查。李阿叔有一批三七，编号 W17。帮我弄清楚，好货为什么卖不出好价。"],
+    ["抢占四个健康领域，先把所有产品推向全国。","四个领域是集团的长期布局。你手里的一个产区能先验证什么？"]
+  ],correct:1, exit:"拿上任务书，走出办公室",travel:"你推门离开总部，次日清晨抵达文山三七种植基地。"
+},
+{
+  short:"三七药田", place:"第 2 天 · 文山 / 三七遮阴棚", person:"李阿叔", role:"种植户",
+  skill:"一线访谈与证据核实",title:"追查 W17 的价格",
+  speech:"你就是项目负责人吧？我这批三七和隔壁卖得一个价。你帮我查查，明明有检测单，收购的人怎么还是只看重量？",
+  clues:[
+    ["田间本",105,"这块地叫东坡 3 号。施肥和用药我都记了，可收货时没人把地块号抄到箱上。","东坡 3 号有农事记录，货箱缺地块号。"],
+    ["货箱",184,"箱上只有 W17 和重量。两家的货放在一起，光凭箱号找不到原来的地块。","W17 只有批号和重量，无法直接关联地块。"],
+    ["收购单",340,"上次收购单写着每公斤 100 元，按重量结账。单上没有含量栏，我拿着报告也没法谈价。","旧收购单按重量计价，每公斤 100 元，未列含量。"]
+  ],
+  task:"向李阿叔核对田间记录、货箱和收购单，提出一条待验证的判断。",
+  question:"你怎么向李阿叔复述目前的发现？",
+  answers:[
+    ["你这批质量一定更好，我保证给你涨价。","我也想卖个好价，但两家的检测结果你还没看过。先核实再承诺吧。"],
+    ["只要在田里多装传感器，收购价就会提高。","就算记下每场雨，收购单还是按重量算。检测结果怎么跟价格挂钩？"],
+    ["地块、批次和价格之间缺少关联，我去核对检测结果和计价规则。","好，我把田间本给你。请周工查查，检测单能不能对应到我家的货。"]
+  ],correct:2,exit:"带着记录去质检室",travel:"你沿着田埂走到产地仓，把 W17 的收购单交给周工。"
+},
+{
+  short:"质检室",place:"第 2 天 · 文山产地仓 / 质检室",person:"周工",role:"质量负责人",
+  skill:"内外部诊断与质量底线",title:"交货前的放行决定",
+  speech:"采购催着今天发货。W17 的含量初检达标，但来源还没核实。你看看客户要求、设备和批次档案，帮我决定这车货能不能走。",
+  clues:[
+    ["采购函",94,"客户要求按批提供来源和检测凭证。集采压低报价，客户同时在收紧验收条件。","外部压力来自集采和客户的追溯要求。"],
+    ["检测仪",178,"我们已有近红外快检设备和分级人员，能筛查含量。快检结果不能代替完整的质量放行审核。","内部优势是快检设备和分级经验。"],
+    ["批次档案",339,"W17 的样品报告没有地块编号，农残复核还在等结果。现在签字，出了事连哪块田都查不到。","内部短板是来源断链，农残复核待完成。"]
+  ],
+  task:"区分外部要求、内部能力与缺口，决定是否放行。",
+  question:"采购经理来电，要求先发货再补手续。你怎么答？",
+  answers:[
+    ["隔离 W17，核对来源并完成复检，由质量负责人签字后再放行。","我来封存并复核。你负责向采购解释延期，别让交货指标压过质量责任。"],
+    ["含量达标就先发，客户催得急。","我不能签字。含量合格无法证明农残合格，也无法确认样品来自哪块田。"],
+    ["直接退回整批，今后只收大户的货。","来源不明需要核查。按规模筛掉小农户，仍然解决不了批次关联问题。"]
+  ],correct:0,exit:"去交割台谈结算",travel:"你通知采购延期，走到隔壁交割台。W17 仍在隔离区。"
+},
+{
+  short:"交割台",place:"第 3 天 · 文山产地仓 / 交易大厅",person:"杨姐",role:"合作社负责人",
+  skill:"交易公平与社会责任",title:"让优质三七卖出好价",
+  speech:"周工已核对原始交接记录，补齐 W17 的来源。第三方复检合格，他刚签了放行单。现在轮到我们算账，农户和采购都在等你定规矩。",
+  clues:[
+    ["复检单",112,"W17 经复核确认是东坡 3 号的 50 公斤三七，质量合格，含量达到优质档。","W17 合格，50 公斤，达到优质档。"],
+    ["价目表",184,"双方事先约好，普通档每公斤 100 元，优质档 120 元。采购希望按老办法统一结账。","约定优质档 120 元/公斤，普通档 100 元/公斤。"],
+    ["结算账",340,"以前货款先到中间商，农户等了两周才拿到钱。现在产地仓有资金保障，可直付农户。","仓内可集中交割，货款直达农户。"]
+  ],
+  task:"算出应付货款，约定公开分级、异议复核和付款方式。",
+  question:"你给杨姐的结算指令是什么？",
+  answers:[
+    ["按旧价付 5000 元，节约下来的钱用来买设备。","采购省了钱，农户却得不到约定的奖励。下次谁还愿意为品质多投入？"],
+    ["按优质档付 6000 元，公示检测依据，允许复核，货款直达农户。","李阿叔收到 6000 元，比旧价多了 1000 元。我们把检测单和付款凭证一起留档。"],
+    ["付 6000 元给中间商，由他决定分给农户多少。","金额算对了。农户看不到依据，也不知道自己能拿多少，你怎么保证收益落到他手里？"]
+  ],correct:1,exit:"去昆明药店见店长",travel:"你带上结算凭证，回昆明走访试点合作药店。"
+},
+{
+  short:"药店",place:"第 4 天 · 昆明 / 社区药店",person:"林店长",role:"终端门店负责人",
+  skill:"市场需求与企业能力",title:"顾客为什么没有下单",
+  speech:"你，刚才有位顾客问我，这盒三七产品的原料来自哪里。我只能指给她看包装。你能帮我找出最值得先做的一件事吗？",
+  clues:[
+    ["访谈簿",105,"上周问了 20 位顾客，12 位想看来源和质检凭证。样本只来自我这家店，不能代表全市。","单店访谈中 12/20 位顾客关注来源与质检。"],
+    ["商品码",177,"扫码只能看到产品介绍，查不到对应原料批次。W17 是刚交割的原料，不能把它挂到现有库存上。","在售商品码未关联原料，W17 不能冒充库存来源。"],
+    ["门店后台",342,"现有小程序能记录扫码和成交情况。工厂也有在线检测记录，得先把生产批号和原料批号对上。","已有门店小程序和工厂检测记录，需打通生产批号。"]
+  ],
+  task:"根据门店反馈提出可验证的市场假设，明确宣传边界。",
+  question:"你向林店长承诺什么？",
+  answers:[
+    ["把 W17 的合格报告贴到全部在售商品上。","这批原料还没进入生产，报告与库存对不上。顾客问起批次，我们怎么解释？"],
+    ["按 60% 的需求比例立刻在全市铺货。","这只是本店的 20 人访谈。扩大采购之前，先看实际扫码和购买行为吧。"],
+    ["用真实关联的产品做单店试点，比较上线前后的扫码与成交情况。","我来记录顾客反馈。你协调工厂核对批号，查不到来源的商品先标明信息待补。"]
+  ],correct:2,exit:"回总部参加预算会",travel:"你带着门店访谈和结算单走进总部的战略会议室。"
+},
+{
+  short:"预算会",place:"第 5 天 · 昆明总部 / 战略会议室",person:"陈经理",role:"财务负责人",
+  skill:"资源取舍与职业经理人自律",title:"100 万元怎么投",
+  speech:"混改后，职业经理人对经营结果负责。供应商说今天签约就能打折，想让你直接承诺全省推广。先听听两位同事，再把文山试点的 100 万元分下去。",
+  clues:[
+    ["周工",93,"田间登记至少要 15 万，质检与批次关联至少 25 万。缺了任何一项，W17 的问题都会重演。","田间登记至少 15 万，质检追溯至少 25 万。"],
+    ["林店长",174,"交易系统至少要 20 万才能把分级和付款连起来。门店验证至少 10 万，先在一家店做。","交易结算至少 20 万，门店验证至少 10 万。"]
+  ],
+  task:"分配试点预算，说明优先顺序和扩区审批条件。",
+  question:"供应商催签，你怎么回应？",
+  answers:[
+    ["按授权先做文山试点，复盘达标后再提交扩区投资审批。","我会把供应商报价和试点成本一并列入评审。你来说明先投哪里，以及什么情况下暂停。"],
+    ["折扣难得，先签全省合同再补审批。","你只有文山试点的授权。全省合同会把试点风险放大，还会锁定后续资金。"],
+    ["把所有决定交回董事会，等批复再做试点。","试点在你的授权范围内。你需要对预算和结果负责，扩区才需要另行审批。"]
+  ],correct:0,exit:"带预算去董事会",travel:"你收好预算表，穿过走廊，回到李总面前。"
+},
+{
+  short:"董事会",place:"第 5 天 · 昆明总部 / 董事会",person:"李总",role:"董事长",
+  skill:"战略执行与责任复盘",title:"交付 90 天行动方案",
+  speech:"你，李阿叔拿到钱了，林店长也愿意试。要是下个月销售催你扩区，你准备用什么结果说服我？把三个阶段的负责人、验收标准和暂停条件讲清楚。",
+  clues:[["行动板",190,"李总把 90 天行动板推到你面前。先把来源追溯、质量复核和门店验证排成可执行的顺序，再提交董事会答辩。","董事会要求 90 天行动必须有顺序、负责人、验收标准和暂停条件。"]],task:"查看行动板，安排三个阶段，提交答辩和项目跟踪卡。",
+  question:"先排好三个阶段，再写下你的判断。"
+}
+];
+
+// 场景画布使用固定像素坐标，人物和可交互物件共用同一套位置。
+const ctx=$("world").getContext("2d");
+let pen=ctx;
+function rect(x,y,w,h,color){
+  pen.fillStyle=color;
+  pen.fillRect(Math.round(x),Math.round(y),w,h);
+}
+function poly(color,points){
+  pen.fillStyle=color;
+  pen.beginPath();
+  points.forEach(([x,y])=>pen.lineTo(x,y));
+  pen.closePath();
+  pen.fill();
+}
+function text(x,y,label,size=9,color="#fff1cb"){
+  pen.fillStyle=color;
+  pen.font="bold "+size+"px Microsoft YaHei";
+  pen.textAlign="center";
+  pen.fillText(label,x,y);
+}
+function plant(x,y,scale=1){
+  pen.save();
+  pen.translate(x,y);
+  pen.scale(scale,scale);
+  rect(-9,-15,18,15,"#975739");
+  rect(-9,-15,5,15,"#c78450");
+  rect(-11,-17,22,4,"#e7ac6c");
+  for(let i=-3;i<=3;i++){
+    const h=29-Math.abs(i)*4;
+    rect(i*3,-h-8,2,h,"#274e3b");
+    poly(i%2?"#42845a":"#225941",[[i*3,-20],[i*6-4,-h-8],[i*8,-h-15],[i*6+4,-h-5]]);
+    rect(i*6,-h-7,3,6,"#7bbe66");
+  }
+  pen.restore();
+}
+function mountains(x,y,w,h){
+  pen.save();
+  pen.translate(x,y);
+  pen.scale(w/384,h/100);
+  rect(0,0,384,100,"#85cbd9");
+  rect(0,41,384,42,"#f6e3b7");
+  for(const [cx,cy] of [[70,24],[250,17],[139,35]]){
+    rect(cx,cy,62,4,"#fff7da");
+    rect(cx+9,cy-5,31,6,"#fff7da");
+    rect(cx+19,cy-9,15,5,"#fff7da");
+  }
+  for(let layer=0;layer<3;layer++){
+    for(let i=0;i<384;i+=2){
+      const top=50+layer*15+Math.round(9*Math.sin(i*.03+layer*4)+5*Math.cos(i*.08)+2*Math.sin(i*.48));
+      rect(i,top,2,100-top,["#82aca7","#508e81","#326e5e"][layer]);
+    }
+  }
+  pen.restore();
+}
+function windowView(x,w){
+  rect(x-4,8,w+8,89,"#233e3a");
+  mountains(x,12,w,80);
+  for(let i=0;i<w;i+=24){
+    const top=67+Math.round(Math.sin(i*53)*14);
+    rect(x+i,top,19,92-top,"#6a8e8e");
+    for(let j=top+3;j<91;j+=6)rect(x+i+3,j,12,2,"#bcd5c5");
+  }
+  for(let i=0;i<w;i+=Math.floor(w/3))rect(x+i,12,3,81,"#385553");
+  rect(x-6,94,w+12,4,"#c1a780");
+}
+function desk(x,y,w,metal=false){
+  rect(x+5,y+4,w-10,32,metal?"#546c70":"#684537");
+  rect(x+9,y+12,w-18,22,metal?"#95afb0":"#905b3c");
+  rect(x,y,w,7,metal?"#d9e9e0":"#d59256");
+  rect(x,y+7,w,4,metal?"#759394":"#a5613e");
+  rect(x+2,y,w-4,2,"#ffebb5");
+  for(let i=14;i<w-10;i+=28)rect(x+i,y+15,2,18,metal?"#738e8f":"#7b4e34");
+}
+function paper(x,y){
+  rect(x-14,y-10,29,15,"#503f36");
+  rect(x-13,y-12,27,15,"#fff7dc");
+  for(let i=0;i<3;i++)rect(x-10,y-9+i*4,19-i*3,1,"#89a49b");
+  rect(x+6,y-3,5,4,"#c76842");
+}
+function crate(x,y){
+  rect(x-18,y-27,36,27,"#71442c");
+  for(let i=0;i<3;i++)rect(x-16,y-25+i*8,32,6,"#d59c56");
+  for(let i of [-16,12])rect(x+i,y-25,4,23,"#f3c473");
+  rect(x-9,y-19,19,11,"#ffeed0");
+  text(x,y-10,"W17",8,"#4e3925");
+}
+function monitor(x,y){
+  rect(x-4,y-10,8,10,"#233f42");
+  rect(x-17,y-30,34,22,"#263f46");
+  rect(x-15,y-28,30,18,"#477e81");
+  for(let i=0;i<5;i++)rect(x-12+i*5,y-13-i*2,3,2+i*2,"#a7dd91");
+}
+function floor(){
+  rect(0,103,384,105,"#c7ac83");
+  for(let y=107;y<208;y+=12){
+    rect(0,y,384,1,"#ab8b6e");
+    for(let x=y%24*3;x<384;x+=74)rect(x,y,1,12,"#ad9176");
+  }
+  rect(0,99,384,6,"#6d6251");
+}
+function field(){
+  mountains(0,0,384,115);
+  rect(0,99,384,109,"#99b65d");
+  for(let i=0;i<9;i++){
+    const y=101+i*13;
+    rect(0,y,384,9,"#634f35");
+    for(let x=0;x<384;x+=13){
+      rect(x,y+1,11,5,"#397b42");
+      rect(x+3,y-3,5,6,"#5c9941");
+      rect(x+7,y-2,5,4,"#8cbc48");
+      if((i+x)%3===0)rect(x+5,y-5,3,3,"#de6143");
+    }
+  }
+  poly("#c59a63",[[0,131],[384,136],[384,189],[0,185]]);
+  for(let i=0;i<65;i++)rect((i*79)%384,139+(i*37)%43,4,1,"#efd18b");
+  for(let x of [10,198,377]){
+    rect(x,38,4,98,"#5c432b");
+    rect(x,38,1,98,"#be955b");
+  }
+  poly("#386551",[[0,0],[384,0],[384,37],[0,48]]);
+  for(let i=0;i<384;i+=4)rect(i,0,1,36,"#244b3b");
+  rect(0,36,384,3,"#b39355");
+  for(let x=0;x<384;x+=24){
+    rect(x,193,2,15,"#214e34");
+    for(let j=-1;j<=1;j++)rect(x+j*6,198+j*3,11,7,"#20623d");
+    rect(x-3,190,7,6,"#e15535");
+    rect(x-1,189,3,3,"#f89a55");
+  }
+  desk(79,140,54);
+  paper(105,141);
+  crate(184,171);
+  desk(314,143,55);
+  paper(340,144);
+}
+function shelf(x,y,w,pharmacy){
+  rect(x,y,w,75,"#72533d");
+  rect(x+3,y+3,w-6,69,"#594738");
+  for(let i=0;i<3;i++){
+    for(let j=6;j<w-14;j+=13){
+      const c=["#f1db96","#c5d8ad","#d87556","#f9efe0","#8cbaa1"][(i+j)%5];
+      const top=y+6+22*i;
+      rect(x+j,top,10,16,pharmacy?"#f6edd0":c);
+      rect(x+j,top+5,10,5,pharmacy?c:"#4e735d");
+      rect(x+j+2,top+12,6,1,"#8b846d");
+    }
+    rect(x,y+22+i*22,w,3,"#c29159");
+  }
+}
+function background(n){
+  if(n===1){field();return}
+  rect(0,0,384,108,["#bfb290","","#bdd2d0","#dcc49c","#d8e3bf","#9cad9e","#b8b096"][n]);
+  floor();
+  if(n===0||n===6){
+    windowView(72,229);
+    shelf(6,19,53,false);
+    rect(310,0,74,106,"#825736");
+    rect(318,15,59,92,"#543c32");
+    if(!(n===0&&walking&&answered&&heroX>305)){
+      rect(322,19,51,88,"#995e3a");
+      rect(325,23,45,53,"#b27348");
+      rect(324,78,8,3,"#f8d370");
+    }else{
+      rect(322,19,51,88,"#1e382f");
+      rect(326,23,44,84,"#e9dcb7");
+      rect(326,55,44,52,"#997f62");
+    }
+    plant(30,134,1.4);
+    plant(303,128,1.2);
+    if(n===0){
+      desk(128,134,165);
+      paper(154,134);
+      monitor(220,134);
+      rect(270,119,8,14,"#d8b18d");
+      rect(271,111,2,9,"#d7bf5d");
+    }else{
+      desk(105,139,205);
+      for(let x of [144,200,282])paper(x,139);
+      rect(120,23,156,53,"#224c42");
+      text(198,45,"文山三七试点",14);
+      text(198,63,"90 天行动方案",10);
+    }
+  }
+  if(n===2){
+    for(let x=0;x<384;x+=32)rect(x,0,1,98,"#97b7b6");
+    for(let y=0;y<99;y+=24)rect(0,y,384,1,"#97b7b6");
+    rect(120,17,145,45,"#416465");
+    text(192,37,"质量检验室",14);
+    text(192,52,"样品登记  ·  检测  ·  复核",9);
+    desk(61,138,160,true);
+    paper(94,138);
+    rect(155,110,44,28,"#354e51");
+    rect(158,113,38,24,"#f2f6e8");
+    rect(161,119,30,11,"#427e85");
+    rect(165,122,21,2,"#aed5b9");
+    desk(306,138,70,true);
+    paper(339,137);
+    for(let x=15;x<52;x+=9){
+      rect(x,88,6,18,"#e6f6f5");
+      rect(x+1,96,4,9,"#83bb9c");
+    }
+    rect(7,104,52,6,"#50727b");
+  }
+  if(n===3){
+    for(let x of [24,328]){
+      rect(x,0,6,110,"#986b4a");
+      for(let y of [42,91])rect(x-20,y,73,5,"#72533e");
+      for(let y of [41,90])crate(x+19,y);
+    }
+    rect(87,10,216,56,"#344c3e");
+    text(195,31,"文山三七 · 产地交割",13);
+    text(195,51,"普通档 ¥100/kg     优质档 ¥120/kg",10);
+    desk(83,139,127);
+    paper(112,139);
+    rect(166,118,36,20,"#7a5033");
+    rect(168,120,32,16,"#e9d9a9");
+    text(184,132,"价格",9,"#5d4439");
+    desk(309,138,66);
+    paper(340,138);
+  }
+  if(n===4){
+    for(let x of [0,88,284])shelf(x,23,x===284?100:86,true);
+    rect(179,12,98,51,"#216853");
+    rect(221,18,12,35,"#eef4e3");
+    rect(209,29,36,12,"#eef4e3");
+    desk(76,140,127,true);
+    paper(105,140);
+    rect(163,112,26,28,"#f3eed5");
+    rect(163,116,26,8,"#c34d3d");
+    text(176,134,"三七",9,"#234138");
+    desk(303,137,81,true);
+    monitor(342,137);
+  }
+  if(n===5){
+    windowView(0,66);
+    windowView(312,72);
+    rect(82,10,218,72,"#254c42");
+    text(191,25,"文山试点 · 预算评审",12);
+    for(let i=0;i<4;i++){
+      const height=Math.round(budget[i]*.4);
+      rect(101+i*50,66-height,26,height,i===priority?"#f4cb68":"#83bba6");
+      text(114+i*50,63-height,String(budget[i]),9);
+      text(114+i*50,77,["田间","质量","交易","终端"][i],8);
+    }
+    desk(65,132,238);
+    for(let x of [124,211,278])paper(x,132);
+    plant(352,131,1.5);
+  }
+}
+const clothes=["#2b4252","#477c63","#e5f3ef","#ad5e3d","#2d957e","#5e4664","#2b4252","#265f86"];
+function person(x,y,id,step=0,portrait=false){
+  pen.save();
+  pen.translate(Math.round(x),Math.round(y));
+  const coat=clothes[id],skin=id===1?"#db995f":"#f3bc85",hair=id===0||id===6?"#44464a":"#2e3032";
+  const female=id===3||id===4||id===5;
+  if(!portrait){
+    rect(-14,-2,28,4,"#55432c66");
+    for(let side of [-1,1]){
+      const foot=side*5+step*side;
+      rect(foot-4,-15,8,13,"#27363e");
+      rect(foot-5,-5,10,5,"#322e2a");
+    }
+  }
+  rect(-11,-34,22,21,coat);
+  rect(-14,-31,5,16,coat);
+  rect(9,-31,5,16,coat);
+  rect(-13,-18,4,5,skin);
+  rect(9,-18,4,5,skin);
+  rect(-8,-33,16,2,"#fff0ce");
+  if(id===1){
+    rect(-8,-30,16,17,"#947446");
+    rect(-6,-26,12,8,"#b79859");
+  }else{
+    rect(-3,-33,6,16,"#fff4dd");
+    rect(-1,-31,2,11,id===7?"#edb24c":"#a9483d");
+    rect(5,-27,5,3,"#e4bd62");
+  }
+  if(id===7){
+    rect(-11,-27,18,13,"#603c2b");
+    rect(-10,-26,15,10,"#bf7840");
+    rect(-8,-23,11,2,"#e6ad66");
+    rect(-3,-19,3,3,"#eed18a");
+  }
+  if(female)rect(-13,-53,26,24,hair);
+  rect(-11,-54,22,20,skin);
+  rect(-8,-34,16,2,skin);
+  rect(-13,-44,26,5,skin);
+  rect(-11,-53,3,12,hair);
+  rect(8,-53,3,12,hair);
+  rect(-12,-56,24,7,hair);
+  rect(-9,-59,18,4,hair);
+  rect(-8,-55,11,3,"#535451");
+  if(female)rect(3,-51,7,4,hair);
+  if(id===1){
+    rect(-10,-61,20,7,"#d0a04f");
+    rect(-7,-64,14,3,"#e5be71");
+    rect(-18,-55,36,5,"#f2cc79");
+    rect(-17,-51,34,2,"#a16a37");
+  }
+  rect(-7,-46,4,1,hair);
+  rect(3,-46,4,1,hair);
+  rect(-6,-43,2,3,"#262831");
+  rect(4,-43,2,3,"#262831");
+  rect(-2,-37,4,1,"#9e4a38");
+  if(id===0||id===2||id===6){
+    for(let dx of [-8,2]){
+      pen.strokeStyle="#3b3732";
+      pen.strokeRect(dx,-44,6,5);
+    }
+    rect(-2,-42,4,1,"#3b3732");
+  }
+  pen.restore();
+}
+let worldOffset=0;
+function resizeWorld(){
+  const stage=$("stage");
+  const height=Math.max(208,Math.round(stage.clientHeight*384/stage.clientWidth));
+  $("world").height=height;
+  worldOffset=Math.round((height-208)*(height>360 ? .42 : .52));
+  stage.style.setProperty("--actor-top",(worldOffset+100)/height*100+"%");
+  for(const pin of $("pins").children){
+    pin.style.top=(worldOffset+(level===5?94:106))/height*100+"%";
+  }
+  draw();
+}
+function extendWorld(){
+  if(!worldOffset)return;
+  const wall=["#bfb290","#85cbd9","#bdd2d0","#dcc49c","#d8e3bf","#9cad9e","#b8b096"][level];
+  rect(0,-worldOffset,384,worldOffset,wall);
+  if(level===1){
+    for(let x=0;x<384;x+=4)rect(x,-worldOffset,1,worldOffset,"#34614b");
+    rect(0,-worldOffset,384,worldOffset,"#2144358c");
+    for(let y=-12;y>=-worldOffset;y-=36)rect(0,y,384,3,"#80704c");
+  }else{
+    for(let y=-12;y>=-worldOffset;y-=24)rect(0,y,384,1,"#86694040");
+    rect(0,-4,384,4,"#79573c");
+    for(let x of [18,107,277,366])rect(x,-worldOffset,3,worldOffset,"#7e59374d");
+  }
+  const floorEnd=$("world").height-worldOffset;
+  rect(0,208,384,floorEnd-208,level===1?"#436539":"#c7ac83");
+  for(let y=208;y<floorEnd;y+=12){
+    if(level===1){
+      for(let x=0;x<384;x+=13){
+        const shift=(x*7+y*5)%9;
+        rect(x,y+shift,10,8,"#397b42");
+        rect(x+3,y+shift-3,5,6,"#5c9941");
+        rect(x+7,y+shift-2,5,4,"#8cbc48");
+        if((x+y)%7===0)rect(x+5,y+shift-5,4,4,"#cb6042");
+      }
+    }else{
+      rect(0,y,384,1,"#ab8b6e");
+      for(let x=y%24*3;x<384;x+=74)rect(x,y,1,12,"#ad9176");
+    }
+  }
+}
+function draw(){
+  pen=ctx;
+  ctx.setTransform(1,0,0,1,0,worldOffset);
+  extendWorld();
+  background(level);
+  person(252,167,level);
+  if(level===5){
+    person(93,166,2);
+    person(174,166,4);
+  }
+  person(heroX,heroY,7,walking?Math.round(2*Math.sin(heroX/3)):0);
+  rect(heroX-9,heroY-76,18,12,"#153b33");
+  text(heroX,heroY-66,"你",10);
+  poly("#153b33",[[heroX-4,heroY-64],[heroX+4,heroY-64],[heroX,heroY-59]]);
+}
+function portrait(id){
+  pen=$("portrait").getContext("2d");
+  pen.clearRect(0,0,40,40);
+  person(20,68,id,0,true);
+  pen=ctx;
+}
+const budgetNames=["田间登记","质检追溯","交易结算","门店验证"];
+const minimum=[15,25,20,10];
+const phases=[
+  ["核对田间记录，建立地块与批次对应表","产地仓主管","试点批次来源可查率 100%"],
+  ["完成第三方检测，按含量分级并直付","质量负责人与合作社","放行批次复核率 100%，农户 3 日内到账"],
+  ["关联生产批号与商品码，验证门店需求","林店长与工厂主管","抽查商品均可回溯，比较试点前后成交率"]
+];
+let level=0,heroX=42,heroY=183,walking=false,frame=0,visited=new Set(),answered=false;
+let budget=[20,35,25,20],records=[],stepList=[],pitch="",draft="",priority=1;
+const scene=()=>scenes[level];
+const complete=()=>visited.size===scene().clues.length;
+const button=(label,fn,style="choice",parent=$("options"))=>{
+  const b=document.createElement("button");
+  b.className=style;
+  b.textContent=label;
+  b.onclick=fn;
+  parent.append(b);
+  return b;
+};
+function talk(words,id=level,personName=scene().person,role=scene().role){
+  const pointer=id===7?heroX:id===2&&level===5?93:id===4&&level===5?174:252;
+  const speakerY=id===7?heroY:166;
+  const worldHeight=$("world").height||208;
+  const bubbleBottom=Math.max(68,speakerY-78);
+  $("dialogue").style.left=Math.max(13,Math.min(87,pointer/384*100))+"%";
+  $("dialogue").style.top=((worldOffset+bubbleBottom)/worldHeight*100)+"%";
+  $("dialogue").style.setProperty("--pointer",Math.max(10,Math.min(90,50+(pointer-192)*$("stage").clientWidth/384/$("dialogue").offsetWidth*100))+"%");
+  $("name").textContent=personName;
+  const span=document.createElement("span");
+  span.className="role";
+  span.textContent=role;
+  $("name").append(span);
+  $("speech").textContent=words;
+  portrait(id);
+}
+function note(label,words){
+  return '<div class="note"><b>'+label+'</b>'+words+'</div>';
+}
+function updateTask(){
+  const s=scene();
+  const check=(title,ok)=>'<div class="check '+(ok?"ok":"")+'"><i>'+(ok?"✓":"")+'</i>'+title+'</div>';
+  const last=records[level-1];
+  $("taskButton").textContent="任务 "+(visited.size+Number(answered))+" / "+(s.clues.length+1);
+  $("task").innerHTML='<div class="eyebrow">'+s.skill+'</div><h1>'+s.title+'</h1><p>'+s.task+'</p><hr>'+
+    '<div class="row"><b>任务进度</b><span class="small">'+(visited.size+Number(answered))+' / '+(s.clues.length+1)+'</span></div>'+
+    s.clues.map(([title],i)=>check((level===5?"听取":"查看")+title,visited.has(i))).join("")+
+    check(level===6?"提交行动方案":level===5?"确认预算与授权":"向"+s.person+"回复",answered)+
+    (last?note("上一站 · "+last.short,last.decision):note("你的身份","你 · 中药资源事业部项目负责人。你有权安排文山试点，90 天后向董事会汇报。"))+
+    '<div class="small">'+(visited.size?Array.from(visited,i=>s.clues[i][3]).join("<br>"):"点击场景中的 ! 提醒，我会走过去。")+'</div>';
+  button("返回场景",()=>$("taskLayer").hidden=true,"primary",$("task"));
+}
+function showScene(){
+  const s=scene();
+  visited=new Set();
+  answered=false;
+  heroX=42;
+  heroY=183;
+  $("route").innerHTML=scenes.map((entry,i)=>'<div class="stop '+(i===level?"current":i<level?"done":"")+'"><i>'+(i<level?"✓":i+1)+'</i>'+entry.short+'</div>').join("<hr>");
+  $("place").textContent=s.place;
+  $("pins").replaceChildren();
+  $("dialogue").append($("speaker"));
+  $("options").replaceChildren();
+  resizeWorld();
+  talk(s.speech);
+  updateTask();
+  s.clues.forEach(([title,x],i)=>{
+    const pin=button("!",()=>visit(i),"pin reminder",$("pins"));
+    pin.setAttribute("aria-label","查看"+title);
+    pin.title="查看"+title;
+    pin.dataset.label=title;
+    pin.style.left=x/384*100+"%";
+
+  });
+  resizeWorld();
+  if(level===6 && complete())showPlan();
+  else showChoices();
+  window.scrollTo(0,0);
+}
+function move(target,done,exit=false){
+  cancelAnimationFrame(frame);
+  walking=true;
+  const from=heroX;
+  const start=performance.now();
+  const duration=matchMedia("(prefers-reduced-motion: reduce)").matches?0:Math.min(1050,Math.abs(target-from)*5);
+  function tick(time){
+    const progress=duration?Math.min(1,Math.max(0,(time-start)/duration)):1;
+    heroX=from+(target-from)*progress;
+    if(exit&&level===0)heroY=183-78*Math.max(0,progress-.6)/.4;
+    walking=progress<1;
+    draw();
+    if(walking)frame=requestAnimationFrame(tick);
+    else done();
+  }
+  frame=requestAnimationFrame(tick);
+}
+function visit(i){
+  if(answered||walking)return;
+  const [label,x,words]=scene().clues[i];
+  move(x>305?x-38:x+34,()=>{
+    visited.add(i);
+    Array.from($("pins").children).forEach((pin,k)=>{
+      pin.classList.toggle("active",k===i);
+      const found=visited.has(k);
+      pin.classList.toggle("found",found);
+      pin.textContent=found?"✓":"!";
+    });
+    if(level===5)talk(words,i===0?2:4,label,i===0?"质量负责人":"终端门店负责人");
+    else talk(words);
+    updateTask();
+    showChoices();
+  });
+}
+function showChoices(){
+  const s=scene();
+  const options=$("options");
+  $("dialogue").append($("speaker"));
+  options.replaceChildren();
+  options.className="options "+(complete()?"decision":"single");
+  if(!complete()){
+    options.className="options reminder";
+    options.innerHTML='<div class="feedback good">场景提醒：点击画面中的 <b>!</b>，查看'+(level===5?"同事意见":"现场线索")+'，对话会继续展开。</div>';
+    return;
+  }
+  if(level===6){
+    showPlan();
+    return;
+  }
+  if(level!==5&&matchMedia("(min-width:981px)").matches){
+    // 作答时让你站到委托人身旁，给左侧的选项留出空间。
+    move(301,()=>{
+      for(const choice of options.querySelectorAll(".choice"))choice.disabled=false;
+    });
+  }
+  const prompt=document.createElement("b");
+  prompt.textContent=s.question;
+  options.append(prompt);
+  if(level===5){
+    options.className="options form";
+    options.prepend($("speaker"));
+    showBudget();
+  }
+  s.answers.forEach(([reply,feedback],i)=>{
+    const choice=button("你 · "+reply,()=>{
+      if(walking||answered)return;
+      if(i!==s.correct){
+        talk(feedback);
+        prompt.textContent="再想一想，"+s.question;
+        return;
+      }
+      if(level===5&&!validateBudget()){
+        talk("先把预算配平，核对最低投入和追加资金的去向，再签字。");
+        return;
+      }
+      answered=true;
+      talk(feedback);
+      records.push({short:s.short,decision:reply,clues:s.clues.map(c=>c[3])});
+      updateTask();
+      $("dialogue").append($("speaker"));
+      options.replaceChildren();
+      options.className="options result";
+      $("pins").replaceChildren();
+      const result=document.createElement("div");
+      result.className="feedback good";
+      result.textContent="你 · "+reply;
+      options.append(result);
+      button(s.exit,leave,"primary");
+    });
+    choice.disabled=walking;
+  });
+}
+function leave(){
+  $("options").replaceChildren();
+  $("options").className="options";
+  talk(scene().travel,7,"你","项目负责人");
+  const target=level===0?350:382;
+  move(target,()=>{
+    $("stage").animate([{opacity:1},{opacity:.18}],{duration:240}).onfinish=()=>{
+      level++;
+      showScene();
+      $("stage").animate([{opacity:.3},{opacity:1}],{duration:280});
+    };
+  },true);
+}
+function budgetSummary(){
+  return budgetNames.map((name,i)=>name+" "+budget[i]+" 万").join(" · ");
+}
+function showBudget(){
+  const box=document.createElement("div");
+  box.className="budget";
+  box.innerHTML=budgetNames.map((name,i)=>'<label>'+name+'<input aria-label="'+name+'" type="range" min="0" max="70" step="5" value="'+budget[i]+'"><b>'+budget[i]+'</b></label>').join("")+
+    '<div class="small">单位为万元。每次调整 5 万，合计须为 100 万。最低投入依次为 15、25、20、10 万。</div><div id="balance" class="feedback"></div>'+
+    '<label for="priority" style="display:block">优先投入</label><select id="priority">'+budgetNames.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join("")+'</select>';
+  $("options").append(box);
+  box.querySelectorAll("input").forEach((input,i)=>{
+    input.oninput=()=>{
+      budget[i]=Number(input.value);
+      input.nextElementSibling.textContent=input.value;
+      validateBudget();
+    };
+  });
+  $("priority").value=priority;
+  $("priority").onchange=e=>{priority=Number(e.target.value);validateBudget()};
+  validateBudget();
+}
+function validateBudget(){
+  draw();
+  const total=budget.reduce((sum,value)=>sum+value,0);
+  const shortfall=budgetNames.filter((_,i)=>budget[i]<minimum[i]);
+  const extra=budget.map((v,i)=>v-minimum[i]);
+  let issue="";
+  if(total!==100)issue=total>100?"超出 "+(total-100)+" 万":"还可分配 "+(100-total)+" 万";
+  else if(shortfall.length)issue=shortfall.join("、")+"低于试点最低投入";
+  else if(extra[priority]<Math.max(...extra))issue="请把最多的追加资金投给优先事项，或调整优先事项。";
+  const impact=[
+    "优先补足地块记录，门店推广先限于单店。",
+    "优先解决批次断链，扩店速度会放慢。",
+    "优先保障按质定价和直付，田间设备升级要分期。",
+    "优先验证顾客需求，产地新增设备要等下一轮预算。"
+  ][priority];
+  $("balance").classList.toggle("good",!issue);
+  $("balance").textContent="已分配 "+total+" 万。"+(issue||impact);
+  return !issue;
+}
+function showPlan(){
+  const options=$("options");
+  options.innerHTML='<div class="note"><b>已批准的试点预算</b>'+budgetSummary()+'<br>优先投入 '+budgetNames[priority]+'</div>'+
+    '<b>安排执行顺序</b>'+[0,1,2].map(i=>'<label>第 '+(i*30+1)+'—'+(i+1)*30+' 天<select class="phase"><option value="">请选择任务</option>'+[2,0,1].map(j=>'<option value="'+j+'">'+phases[j][0]+'</option>').join("")+'</select></label>').join("")+
+    '<div id="owners" class="small"></div><label for="pitch"><b>向李总答辩</b></label>'+
+    '<textarea id="pitch" placeholder="引用一条走访证据，说明为什么优先投入'+budgetNames[priority]+'，暂缓什么，以及未达标时如何处理。"></textarea>'+
+    '<div id="review" aria-live="polite"></div>';
+  options.className="options form";
+  options.prepend($("speaker"));
+  const selects=options.querySelectorAll(".phase");
+  selects.forEach((select,i)=>{
+    select.value=stepList[i]??"";
+    select.onchange=()=>{
+      stepList[i]=select.value;
+      $("owners").textContent=select.value===""?"":phases[select.value].slice(1).join(" · ");
+    };
+  });
+  $("pitch").value=draft;
+  $("pitch").oninput=e=>draft=e.target.value;
+  button("提交方案，生成跟踪卡",finish,"primary");
+}
+function finish(){
+  const order=Array.from(document.querySelectorAll(".phase"),s=>s.value);
+  pitch=$("pitch").value.trim();
+  let issue="";
+  if(order.includes("")||new Set(order).size!==3)issue="每个阶段都要安排一项不同的任务。";
+  else if(order[0]!=="0")issue="先把来源和批次对应起来，否则检测和商品码都找不到原料。";
+  else if(order[1]!=="1")issue="先完成质量复核与交割，再让门店展示真实的批次信息。";
+  else if(!pitch)issue="请写下你准备向董事会说明的理由。";
+  if(issue){
+    $("review").className="feedback";
+    $("review").textContent="李总 · "+issue;
+    return;
+  }
+  answered=true;
+  $("reportLayer").hidden=false;
+  updateTask();
+  $("report").scrollTop=0;
+  $("report").innerHTML='<div class="row"><h2>文山三七 · 战略简报与项目跟踪卡</h2><div><button id="edit">修改答辩</button><button class="primary" id="print">打印简报</button></div></div>'+
+    '<p class="small">云南白药 · 数智滇药教学模拟　项目负责人 你　试点周期 90 天</p>'+
+    '<h3>战略方向与现场依据</h3><p>守护生命与健康，向医药健康综合解决方案提供商发展。以中医药为根，用数字化贯通质量、交易和终端服务。</p>'+
+    records.slice(1,5).map(r=>'<p><b>'+r.short+'　</b>'+r.clues.join(" ")+'<br>'+r.decision+'</p>').join("")+
+    '<h3>预算与授权</h3><p>'+budgetSummary()+'。优先投入'+budgetNames[priority]+'。'+records[5].decision+'</p>'+
+    '<h3>项目跟踪卡</h3>'+phases.map(([action,owner,metric],i)=>'<p><b>第 '+(i*30+1)+'—'+(i+1)*30+' 天　'+action+'</b><br>责任人　'+owner+'　｜　验收　'+metric+'</p>').join("")+
+    '<p>第 30 天先核对地块与批次，抽查缺失记录。任一批次来源不明或复核未通过，立即隔离并暂停放行。结算逾期或门店验证未达预期，暂停扩区，复盘后再报批。</p>'+
+    '<h3>你的董事会答辩</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+escapeText(pitch)+'</p>'+
+    '<div class="note"><b>答辩复盘 · 供课堂互评</b>请核对答辩是否引用走访证据、解释预算取舍、明确扩区条件和责任人。现场决策与路径已通过核验，答辩内容由师生评议。</div>';
+  $("edit").onclick=()=>{
+    answered=false;
+    $("reportLayer").hidden=true;
+    updateTask();
+    $("pitch").focus();
+  };
+  $("print").onclick=()=>window.print();
+  window.scrollTo(0,0);
+}
+$("world").onclick=event=>{
+  if(walking||answered)return;
+  const bounds=$("world").getBoundingClientRect();
+  const x=(event.clientX-bounds.left)*384/bounds.width;
+  const y=(event.clientY-bounds.top)*$("world").height/bounds.height-worldOffset;
+  if(y<100||y>172)return;
+  const index=scene().clues.findIndex(c=>Math.abs(c[1]-x)<23);
+  if(index>=0)visit(index);
+  else if(Math.abs(x-252)<22)move(218,()=>talk(scene().speech));
+};
+$("world").style.cursor="pointer";
+$("book").onclick=()=>{
+  if(!$("intro").hidden)return;
+  $("modalTitle").textContent="你的走访笔记";
+  $("content").innerHTML=records.map(r=>'<h3>'+r.short+'</h3><p>'+r.clues.join(" ")+'</p>'+note("我的决定",r.decision)).join("")+
+    (level===6?note("试点预算",budgetSummary()):answered?"":'<h3>'+scene().short+'</h3><p>'+(Array.from(visited,i=>scene().clues[i][3]).join(" ")||"等待现场走访。")+'</p>');
+  $("modal").hidden=false;
+  $("content").parentElement.scrollTop=0;
+};
+$("close").onclick=()=>$("modal").hidden=true;
+$("start").onclick=()=>{
+  $("intro").hidden=true;
+  $("book").disabled=false;
+  $("restart").disabled=false;
+  $("taskButton").focus({preventScroll:true});
+};
+$("taskButton").onclick=()=>$("taskLayer").hidden=false;
+for(const id of ["modal","taskLayer"]){
+  $(id).onclick=e=>{if(e.target===$(id))$(id).hidden=true};
+}
+function overlayOpen(){
+  return Array.from(document.querySelectorAll(".shade")).some(layer=>!layer.hidden);
+}
+$("restart").onclick=()=>{
+  if(!$("intro").hidden)return;
+  $("modalTitle").textContent="重新开始实训";
+  $("content").innerHTML="<p>本次走访记录、预算和答辩将清空。</p>";
+  button("确认重新开始",()=>location.reload(),"primary",$("content"));
+  $("modal").hidden=false;
+  $("content").parentElement.scrollTop=0;
+};
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    if(!$("modal").hidden)$("modal").hidden=true;
+    else $("taskLayer").hidden=true;
+  }
+  if(overlayOpen()||answered||walking||event.target.matches("input,select,textarea"))return;
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+    event.preventDefault();
+    const delta=event.key==="ArrowLeft"?-12:12;
+    heroX=Math.max(18,Math.min(366,heroX+delta));
+    draw();
+  }
+});
+showScene();
+new ResizeObserver(resizeWorld).observe($("stage"));
+</script>
+</body>
+</html>
+
+
